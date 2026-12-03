@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAKTIS — GURIJO (Gurih &amp; Ijo!) | Taburan Sayuran Praktis 30g</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- GSAP + ScrollTrigger, Lenis Smooth Scroll & Motion CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gurijo: {
+              green: '#244B2A',
+              greenDark: '#19361E',
+              greenLight: '#E4EDE4',
+              greenSoft: '#D5E3D6',
+              orange: '#F28C28',
+              orangeHover: '#DC7816',
+              cream: '#FFF6E8',
+              creamDark: '#F3E6D0',
+              surface: '#FFFDF9',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 28px 70px -16px rgba(36, 75, 42, 0.14)',
+            'jar': '0 32px 64px -16px rgba(36, 75, 42, 0.25)',
+            'card': '0 10px 30px -10px rgba(36, 75, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base & Editorial Rules */
+    :root {
+      --bg-cream: #FFF6E8;
+      --brand-green: #244B2A;
+      --brand-green-light: #E4EDE4;
+      --brand-orange: #F28C28;
+    }
+
+    html {
+      overflow-x: hidden;
+      scroll-behavior: auto;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--brand-green);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Tactile Button Press & Hover Feedback */
+    .btn-interactive {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+      will-change: transform;
+    }
+    .btn-interactive:hover {
+      transform: translateY(-2px);
+    }
+    .btn-interactive:active {
+      transform: scale(0.95) translateY(0) !important;
+    }
+
+    /* Calm Slow Breathing Pulse for Initial Hero Pedestal */
+    @keyframes pulseSlow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scale(1.045);
+        opacity: 1;
+      }
+    }
+
+    .animate-pulse-slow {
+      animation: pulseSlow 3.8s ease-in-out infinite;
+    }
+
+    .hero-jar-trigger:hover .animate-pulse-slow {
+      animation-duration: 2.4s;
+      border-color: rgba(242, 140, 40, 0.35);
+    }
+
+    /* Initial Hero Entrance */
+    @keyframes jarReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.93) translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-jar-reveal {
+      animation: jarReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hero Jar Hover & Press Physics */
+    .hero-jar-trigger {
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hero-jar-trigger:hover {
+      transform: translateY(-8px) scale(1.035) rotate(-1.2deg);
+    }
+    .hero-jar-trigger:active {
+      transform: scale(0.97);
+    }
+
+    /* GPU-Accelerated Flying Jar Clone */
+    #flying-jar-clone {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 90;
+      pointer-events: none;
+      transform-origin: top left;
+      will-change: transform, opacity;
+    }
+
+    /* Organic Outward Bloom for Detail View */
+    #detail-view {
+      will-change: transform, opacity, clip-path;
+    }
+
+    /* GSAP Word-by-Word Heading Split Styling */
+    .gsap-word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .gsap-word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Skeleton Shimmer Effect */
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #E4EDE4 20%, #FFF6E8 50%, #E4EDE4 80%);
+      background-size: 200% 100%;
+      animation: shimmer 1.55s infinite linear;
+    }
+
+    /* Motion Card Base Styling */
+    .motion-card {
+      will-change: transform, opacity, box-shadow;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .motion-card:hover {
+      border-color: #F28C28;
+    }
+
+    /* Composition Meter Bar Animation */
+    .comp-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Active Nav Feedback */
+    .nav-link-pressed {
+      transform: scale(0.94) !important;
+    }
+
+    /* PRAKTIS Interactive Typography & State Transitions */
+    .praktis-letter-btn {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .praktis-letter-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+    .praktis-letter-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Hide Scrollbar on Mobile Pill Rail */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF6E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #244B2A;
+      border-radius: 9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-gurijo-orange selection:text-white">
+
+  <!-- =====================================================================
+       VIEW 1: ULTRA-MINIMALIST HERO SHOWCASE (ONLY CENTERED GURIJO ORIGINAL JAR)
+       ===================================================================== -->
+  <main id="hero-view" class="fixed inset-0 z-30 bg-gurijo-cream flex items-center justify-center overflow-hidden">
+    
+    <!-- Subtle Organic Botanical Watermark Lines -->
+    <svg class="pointer-events-none absolute -top-16 -right-16 w-[440px] h-[440px] text-gurijo-green/[0.04]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <path d="M350 40C220 40 120 140 120 270C120 310 130 345 148 375C275 375 375 275 375 148C375 108 366 72 350 40Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M148 375L350 40" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <svg class="pointer-events-none absolute -bottom-20 -left-20 w-[380px] h-[380px] text-gurijo-orange/[0.05]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle cx="200" cy="200" r="160" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/>
+    </svg>
+
+    <!-- Centered Interactive Jar Stage -->
+    <div 
+      id="hero-jar-trigger" 
+      onclick="openProductShowcase()" 
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductShowcase();}"
+      role="button" 
+      tabindex="0" 
+      aria-label="Klik kemasan PRAKTIS GURIJO Original 30g untuk membuka detail produk"
+      class="hero-jar-trigger group relative flex items-center justify-center animate-jar-reveal focus:outline-none focus-visible:ring-4 focus-visible:ring-gurijo-orange/40 rounded-full p-4"
+    >
+      <!-- Subtle Organic Pedestal Rings with Calm Slow Breathing Pulse & Gentle Parallax -->
+      <div data-parallax-hero="0.04" class="animate-pulse-slow pointer-events-none absolute inset-0 m-auto w-[114%] h-[114%] rounded-full bg-gurijo-surface/90 border border-gurijo-green/10 shadow-editorial"></div>
+      <div data-parallax-hero="-0.03" class="animate-pulse-slow pointer-events-none absolute inset-0 m-auto w-[97%] h-[97%] rounded-full bg-gurijo-greenLight/60" style="animation-delay: 0.6s;"></div>
+
+      <!-- Discreet Floating Tooltip Badge on Jar Hover / Touch Hint -->
+      <div class="pointer-events-none absolute -top-5 z-20 opacity-85 sm:opacity-0 translate-y-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300 px-4 py-1.5 rounded-full bg-gurijo-green text-white text-xs font-display font-bold tracking-wide shadow-md whitespace-nowrap">
+        Klik kemasan untuk menjelajah &rarr;
+      </div>
+
+      <!-- Enlarged Hero Jar Visual -->
+      <div id="hero-jar-box" style="width: min(350px, 70vw, 48vh);" class="relative z-10 aspect-[4/5] flex items-center justify-center">
+        <!-- Populated on load with GURIJO Original 30g Jar -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       MINIMALIST STICKY NAVBAR (HIDDEN ON INITIAL LOAD, REVEALED WHEN OPENED)
+       ===================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 hidden bg-gurijo-cream/92 backdrop-blur-md border-b border-gurijo-green/10" style="will-change: transform, opacity;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3">
+      
+      <!-- Top-Left Docked Jar + Custom Carrot-"I" GURIJO Brand Wordmark -->
+      <button 
+        type="button" 
+        id="navbar-brand-dock"
+        onclick="returnToHeroShowcase()" 
+        class="btn-interactive group relative flex items-center gap-2.5 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-gurijo-orange rounded-2xl pr-2 py-1 shrink-0" 
+        aria-label="Kembali ke Showcase Utama PRAKTIS GURIJO"
+      >
+        <span class="pointer-events-none absolute -bottom-9 left-0 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 transition-all duration-200 px-3 py-1 rounded-full bg-gurijo-green text-white text-[11px] font-semibold shadow-md whitespace-nowrap z-50">
+          Kembali ke Showcase Utama
+        </span>
+
+        <!-- Target Dock Container for the Flying 30g Jar -->
+        <div id="navbar-jar-dock" class="w-10 h-12 sm:w-11 sm:h-13 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+          <!-- Docked 30g Jar Visual populated here -->
+        </div>
+
+        <!-- Custom GURIJO Wordmark with Orange Carrot Replacing Letter 'I' + Green Leaves -->
+        <div class="text-left flex flex-col justify-center">
+          <div class="inline-flex items-baseline font-display font-extrabold text-lg sm:text-2xl tracking-tight text-gurijo-green leading-none">
+            <span>GUR</span>
+            <span class="inline-flex flex-col items-center mx-[1px] -translate-y-[1px]" aria-hidden="true">
+              <svg class="w-3 h-4 sm:w-4 sm:h-6 overflow-visible" viewBox="0 0 16 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 6C5.5 1.5 2.5 2.5 4.5 6.5M8 6C8 0.5 11 0.5 10 6.5M8 6C11.5 1.5 14.5 3.5 11 7" stroke="#4D8C32" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M4.2 7.5C4.2 6.2 11.8 6.2 11.8 7.5L10.1 23.2C9.9 24.8 6.1 24.8 5.9 23.2L4.2 7.5Z" fill="#F28C28"/>
+                <path d="M5.6 12.2H9.2M6.4 16.5H9.6M6 20.2H8.8" stroke="#C96410" stroke-width="1.15" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>JO</span>
+          </div>
+          <span class="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-gurijo-orange block mt-0.5">— PRAKTIS • Gurih &amp; Ijo! —</span>
+        </div>
+      </button>
+
+      <!-- Main Navigation Links with Scroll-Spy Active Indicator -->
+      <nav id="main-nav" aria-label="Navigasi Utama" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <button type="button" data-nav-target="praktis-section" onclick="scrollToSection('praktis-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          PRAKTIS
+        </button>
+        <button type="button" data-nav-target="composition-section" onclick="scrollToSection('composition-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          Komposisi
+        </button>
+        <button type="button" data-nav-target="nutrition-section" onclick="scrollToSection('nutrition-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          Gizi
+        </button>
+        <button type="button" data-nav-target="why-gurijo-section" onclick="scrollToSection('why-gurijo-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          Keunggulan
+        </button>
+        <button type="button" data-nav-target="bmc-section" onclick="scrollToSection('bmc-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          9 BMC
+        </button>
+        <button type="button" data-nav-target="variants-section" onclick="scrollToSection('variants-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          Varian
+        </button>
+        <button type="button" data-nav-target="competitor-section" onclick="scrollToSection('competitor-section', this)" class="btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5">
+          Kompetitor
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 2: FULL PRODUCT DETAIL PAGE (BLOOMS OUTWARD FROM CENTER)
+       ===================================================================== -->
+  <div id="detail-view" class="hidden pt-20 min-h-screen bg-gurijo-cream">
+
+    <!-- ===================================================================
+         STEP 1: TENTANG PRAKTIS / GURIJO ORIGINAL (PRODUK UTAMA)
+         =================================================================== -->
+    <section id="about-section" class="gsap-section py-14 sm:py-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- Editorial Story (Dominant Left Column) -->
+        <div class="lg:col-span-7 space-y-6 lg:pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gurijo-green/10 text-gurijo-green text-xs font-bold uppercase tracking-wider">
+            01 • Mengenal PRAKTIS (GURIJO)
+          </div>
+          <h1 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gurijo-green leading-tight">
+            Taburan Sayuran Kering Siap Pakai dalam Kemasan Tabung Praktis 30g.
+          </h1>
+          <div class="space-y-4 text-base sm:text-lg text-gurijo-green/80 leading-relaxed">
+            <p>
+              <strong>PRAKTIS — GURIJO (Gurih &amp; Ijo!)</strong> adalah inovasi taburan sayuran kering siap pakai yang mengolah sayuran segar dari petani lokal—<strong>brokoli kering (35%), bayam kering (30%), dan wortel kering (35%)</strong>—untuk menghadirkan cara makan sayur yang lezat, praktis, dan tanpa ribet.
+            </p>
+            <p>
+              Dirancang khusus bagi <strong>anak-anak yang kurang suka sayuran (picky eater)</strong> serta <strong>anak kos</strong> yang mengutamakan kepraktisan dan kelezatan makanan sehari-hari.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product Snapshot Card (Right Column) -->
+        <div data-card-role="snapshot" class="motion-card lg:col-span-5 rounded-3xl bg-gurijo-surface border border-gurijo-green/12 p-7 sm:p-8 shadow-card space-y-6">
+          <div class="flex items-center justify-between border-b border-gurijo-green/10 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-gurijo-orange">Ringkasan Produk PRAKTIS</span>
+            <span class="px-3 py-1 rounded-full bg-gurijo-greenLight text-gurijo-green text-xs font-bold">30 gram</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-3.5 rounded-2xl bg-gurijo-cream/80 border border-gurijo-green/10">
+              <span class="text-[11px] text-gurijo-green/60 block">Harga Kemasan</span>
+              <span class="font-display font-extrabold text-base text-gurijo-green mt-0.5 block">Rp29.900</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-gurijo-cream/80 border border-gurijo-green/10">
+              <span class="text-[11px] text-gurijo-green/60 block">Sayuran Utama</span>
+              <span class="font-display font-extrabold text-base text-gurijo-green mt-0.5 block">3 Jenis Sayur</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="scrollToSection('praktis-section', this)" class="btn-interactive w-full py-3.5 px-5 rounded-2xl bg-gurijo-green text-white font-display font-bold text-sm hover:bg-gurijo-greenDark flex items-center justify-center gap-2">
+            <span>Eksplorasi 7 Nilai PRAKTIS</span>
+            <span>&darr;</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE FEATURE: P - R - A - K - T - I - S (7 KEUNGGULAN GURIJO)
+         =================================================================== -->
+    <section id="praktis-section" class="gsap-section py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="rounded-[2.25rem] bg-gurijo-surface border border-gurijo-green/12 shadow-editorial p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+        
+        <!-- Subtle Organic Botanical Accent -->
+        <svg class="pointer-events-none absolute -bottom-16 -right-16 w-72 h-72 text-gurijo-green/[0.04]" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <path d="M260 30C160 30 85 105 85 205C85 235 92 262 106 285C205 285 280 210 280 110C280 80 273 53 260 30Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M106 285L260 30" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Section Header + Reset Control -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10 relative z-10">
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">Filosofi &amp; 7 Keunggulan PRAKTIS</span>
+            <h2 id="praktis-prompt-text" class="text-sm sm:text-base font-semibold text-gurijo-green/75 transition-opacity duration-300">
+              Pilih huruf untuk mengenal keunggulan GURIJO
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            id="praktis-reset-btn"
+            onclick="resetPraktisView()"
+            class="btn-interactive hidden self-start sm:self-auto items-center gap-2 px-4 py-2 rounded-full bg-gurijo-cream border border-gurijo-green/15 text-xs font-bold text-gurijo-green hover:border-gurijo-orange"
+          >
+            <span>&larr; Tampilkan Semua Huruf</span>
+          </button>
+        </div>
+
+        <!-- STATE 1: INITIAL LARGE CENTERED INTERACTIVE "P R A K T I S" TYPOGRAPHY -->
+        <div id="praktis-initial-stage" class="relative z-10 py-6 sm:py-12 flex flex-col items-center justify-center text-center">
+          <div id="praktis-word-row" class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-5" role="group" aria-label="Pilih huruf PRAKTIS">
+            <!-- Populated dynamically with interactive P R A K T I S letters -->
+          </div>
+          <p class="mt-6 text-xs sm:text-sm font-medium text-gurijo-green/60">
+            Klik salah satu huruf di atas untuk membuka penjelasan lengkap
+          </p>
+        </div>
+
+        <!-- STATE 2: TWO-COLUMN EDITORIAL STAGE (LEFT VERTICAL NAV + RIGHT DETAIL) -->
+        <div id="praktis-split-stage" class="hidden relative z-10 grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- Left Column: Vertical P-R-A-K-T-I-S Navigation -->
+          <div class="md:col-span-4 lg:col-span-3 md:border-r md:border-gurijo-green/12 md:pr-6">
+            <nav id="praktis-vertical-nav" aria-label="Navigasi Huruf PRAKTIS" class="flex md:flex-col gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+              <!-- Populated dynamically with P-R-A-K-T-I-S interactive controls -->
+            </nav>
+          </div>
+
+          <!-- Right Column: Selected Letter Editorial Detail -->
+          <div class="md:col-span-8 lg:col-span-9 min-h-[260px] flex items-center">
+            <div id="praktis-detail-panel" class="w-full space-y-6">
+              <!-- Populated dynamically when a letter is selected -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STEP 2: PRODUCT COMPOSITION — KOMPOSISI PRODUK & FORMULASI ALTERNATIF
+         =================================================================== -->
+    <section id="composition-section" class="gsap-section py-16 sm:py-24 bg-gurijo-surface border-y border-gurijo-green/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">02 • Komposisi Produk (Key Resources)</span>
+            <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl text-gurijo-green mt-2">
+              Komposisi Terukur dalam Kemasan 30 Gram
+            </h2>
+            <p class="text-base text-gurijo-green/75 mt-3">
+              Beralih antara <strong>Formulasi Utama (100% Sayuran Kering)</strong> dan <strong>Opsi Formulasi Berbumbu (Prototipe)</strong> untuk melihat rincian persentase serta takaran gram per kemasan 30g.
+            </p>
+          </div>
+
+          <!-- Interactive Formulation Switcher -->
+          <div class="flex flex-col sm:items-end gap-2.5">
+            <div class="inline-flex p-1.5 rounded-full bg-gurijo-cream border border-gurijo-green/15" role="tablist" aria-label="Pilih Formulasi Komposisi">
+              <button
+                type="button"
+                role="tab"
+                id="formulation-btn-main"
+                aria-selected="true"
+                onclick="switchCompositionFormulation('main')"
+                class="btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm bg-gurijo-green text-white shadow-xs"
+              >
+                Formulasi Utama (3 Sayuran)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="formulation-btn-seasoned"
+                aria-selected="false"
+                onclick="switchCompositionFormulation('seasoned')"
+                class="btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm text-gurijo-green hover:bg-gurijo-creamDark"
+              >
+                Formulasi Berbumbu (Prototipe)
+              </button>
+            </div>
+            <span class="text-[11px] font-semibold text-gurijo-green/65">
+              Total Persentase: <strong>100%</strong> • Total Berat Bersih: <strong>30 gram</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Visual Composition Breakdown Container -->
+        <div id="composition-visual-grid" class="space-y-8">
+          <!-- Populated dynamically from PRODUCT_DATA.formulations -->
+        </div>
+
+        <!-- Storytelling Bridge to BMC & Nutritional Potential -->
+        <div class="mt-10 pt-6 border-t border-gurijo-green/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-semibold text-gurijo-green/75">
+          <span>Komposisi di atas terhubung langsung dengan elemen <strong>Key Resources</strong> &amp; <strong>Value Propositions</strong> pada Business Model Canvas</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" onclick="scrollToSection('bmc-section', this)" class="btn-interactive text-gurijo-green hover:text-gurijo-orange font-bold">
+              Lihat Keterkaitan 9 Elemen BMC &rarr;
+            </button>
+            <button type="button" onclick="scrollToSection('nutrition-section', this)" class="btn-interactive text-gurijo-orange hover:text-gurijo-green font-bold">
+              Lanjut ke Potensi Gizi &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STEP 3: NUTRITIONAL INFORMATION — POTENSI KANDUNGAN GIZI BAHAN BAKU
+         =================================================================== -->
+    <section id="nutrition-section" class="gsap-section py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Descriptive Nutrition Intro & Transparency Note -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">03 • Potensi Kandungan Gizi</span>
+          <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl text-gurijo-green leading-tight">
+            Potensi Gizi Alami dari Bahan Baku Sayuran
+          </h2>
+          <p class="text-base text-gurijo-green/80 leading-relaxed">
+            Informasi di bawah ini merujuk pada <strong>potensi kandungan gizi alami</strong> yang berasal dari bahan baku sayuran penyusun PRAKTIS / GURIJO (brokoli, bayam, dan wortel), yaitu <strong>serat, Vitamin A, B6, C, K, Folat, dan zat besi</strong>.
+          </p>
+
+          <!-- Clean Transparency Box -->
+          <div class="p-5 rounded-2xl bg-gurijo-surface border border-gurijo-green/15 space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gurijo-green">
+              <span class="w-2.5 h-2.5 rounded-full bg-gurijo-orange"></span>
+              <span>Catatan Transparansi Data</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gurijo-green/75 leading-relaxed">
+              Rincian di samping bersifat deskriptif berdasarkan karakteristik bahan baku sayuran. Nilai kuantitatif per takaran saji akan ditampilkan setelah hasil pengujian laboratorium resmi difinalisasi.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Descriptive Nutritional Potential Cards -->
+        <div id="nutrition-cards-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Populated dynamically from PRODUCT_DATA.nutritionalPotential -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STEP 4: WHY GURIJO — KENAPA HARUS GURIJO? (5 KEUNGGULAN UTAMA)
+         =================================================================== -->
+    <section id="why-gurijo-section" class="gsap-section py-16 sm:py-24 bg-gurijo-green text-gurijo-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <div class="max-w-2xl mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">04 • Keunggulan Produk</span>
+          <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+            Kenapa Harus GURIJO?
+          </h2>
+          <p class="text-base text-gurijo-cream/80 mt-3">
+            Lima nilai utama yang menjadikan PRAKTIS (GURIJO) sebagai pilihan inovasi pangan lokal untuk melengkapi kebutuhan sayuran harian.
+          </p>
+        </div>
+
+        <!-- 5 Strengths Grid (A - E) -->
+        <div id="why-gurijo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically from PRODUCT_DATA.strengths -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTEGRASI 9 ELEMEN BUSINESS MODEL CANVAS (BMC) PRAKTIS / GURIJO
+         =================================================================== -->
+    <section id="bmc-section" class="gsap-section py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">04B • Arsitektur Bisnis</span>
+          <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl text-gurijo-green mt-2">
+            9 Elemen Business Model Canvas (BMC)
+          </h2>
+          <p class="text-base text-gurijo-green/75 mt-3">
+            Pemetaan menyeluruh model bisnis taburan sayuran kering siap pakai <strong>PRAKTIS (GURIJO)</strong>, dengan sorotan keterkaitan langsung antara komposisi produk, <strong>Key Resources</strong>, dan <strong>Value Propositions</strong>.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="bmc-highlight-toggle"
+          onclick="toggleBmcCompositionLink()"
+          class="btn-interactive self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gurijo-green text-white border border-gurijo-green text-xs font-bold shadow-xs"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-gurijo-orange"></span>
+          <span>Sorot Keterkaitan Komposisi Produk</span>
+        </button>
+      </div>
+
+      <!-- 9 BMC Cards Grid -->
+      <div id="bmc-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically from PRODUCT_DATA.bmcBlocks -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STEP 5: VARIAN PRODUK & RINCIAN BAHAN BAKU
+         =================================================================== -->
+    <section id="variants-section" class="gsap-section py-16 sm:py-24 bg-gurijo-surface border-y border-gurijo-green/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">05 • Varian &amp; Detail Bahan</span>
+            <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl text-gurijo-green mt-2">
+              Pilihan Varian Rasa PRAKTIS / GURIJO
+            </h2>
+            <p class="text-base text-gurijo-green/75 mt-3">
+              Pilih varian rasa di bawah ini untuk melihat tampilan kemasan tabung 30 gram serta rekomendasi cara penyajiannya.
+            </p>
+          </div>
+
+          <!-- Variant Selector Pills -->
+          <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Pilih Varian Produk GURIJO">
+            <button type="button" role="tab" id="tab-original" aria-selected="true" onclick="selectVariant('original')" class="btn-interactive variant-tab px-6 py-3 rounded-full font-display font-bold text-sm bg-gurijo-green text-white shadow-md">
+              Original
+            </button>
+            <button type="button" role="tab" id="tab-pedas" aria-selected="false" onclick="selectVariant('pedas')" class="btn-interactive variant-tab px-6 py-3 rounded-full font-display font-bold text-sm bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark">
+              Pedas
+            </button>
+            <button type="button" role="tab" id="tab-bawang" aria-selected="false" onclick="selectVariant('bawang')" class="btn-interactive variant-tab px-6 py-3 rounded-full font-display font-bold text-sm bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark">
+              Bawang Goreng
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Variant Showcase Panel -->
+        <div data-card-role="variant" class="motion-card rounded-3xl bg-gurijo-cream border border-gurijo-green/10 p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Active Variant Product Visual -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div id="variant-jar-container" class="w-64 sm:w-80 aspect-[4/5] flex items-center justify-center transition-all duration-300">
+                <!-- Populated dynamically by selectVariant() -->
+              </div>
+            </div>
+
+            <!-- Active Variant Details + Interactive Pairing Tags -->
+            <div id="variant-info-container" class="lg:col-span-7 space-y-6 transition-opacity duration-300">
+              <!-- Populated dynamically by selectVariant() -->
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Rincian Bahan Baku (Filterable + Skeleton Shimmer) -->
+        <div class="mt-16 pt-14 border-t border-gurijo-green/10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-gurijo-green">Rincian Bahan Penyusun &amp; Varian</h3>
+              <p class="text-sm text-gurijo-green/70 mt-1">Klik kartu bahan untuk melihat peran dan potensi kandungan alami di modal detail.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-ing-filter="Semua" onclick="filterIngredients('Semua')" class="btn-interactive ing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark">
+                Semua Bahan
+              </button>
+              <button type="button" data-ing-filter="Sayuran Utama" onclick="filterIngredients('Sayuran Utama')" class="btn-interactive ing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark">
+                Sayuran Utama
+              </button>
+              <button type="button" data-ing-filter="Bumbu & Varian" onclick="filterIngredients('Bumbu & Varian')" class="btn-interactive ing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gurijo-green text-white">
+                Bumbu &amp; Varian
+              </button>
+              <button type="button" onclick="simulateDataRefresh()" class="btn-interactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gurijo-cream border border-gurijo-green/15 text-xs font-bold text-gurijo-green hover:border-gurijo-orange" title="Muat Ulang Data Bahan">
+                <svg class="w-3.5 h-3.5 text-gurijo-orange" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0V5.36l-.31-.31A7 7 0 003.239 8.188a.75.75 0 101.448.389A5.5 5.5 0 0113.89 6.11l.311.31h-2.432a.75.75 0 000 1.5h4.243a.75.75 0 00.53-.219z" clip-rule="evenodd" />
+                </svg>
+                <span>Muat Ulang</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ingredients-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Populated dynamically from PRODUCT_DATA.ingredients -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STEP 6: COMPETITOR COMPARISON — PERBANDINGAN KOMPETITOR
+         =================================================================== -->
+    <section id="competitor-section" class="gsap-section py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gurijo-orange">06 • Pemetaan Produk Sejenis</span>
+        <h2 class="gsap-split-heading font-display font-extrabold text-3xl sm:text-4xl text-gurijo-green mt-2">
+          Perbandingan GURIJO dengan Produk Sejenis
+        </h2>
+        <p class="text-base text-gurijo-green/75 mt-3">
+          Perbandingan objektif berdasarkan bahan utama, potensi kandungan serat dan vitamin, karakter bahan alami, serta harga kemasan antara <strong>GURIJO</strong>, <strong>GIM BORI</strong>, dan <strong>ESSENLI</strong>.
+        </p>
+      </div>
+
+      <!-- Desktop Modern Comparison Table -->
+      <div class="hidden md:block overflow-hidden rounded-3xl border border-gurijo-green/15 bg-gurijo-surface shadow-card">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gurijo-green/15">
+              <th class="py-5 px-6 font-display font-bold text-sm uppercase tracking-wider text-gurijo-green/70 bg-gurijo-cream/60 w-1/4">
+                Aspek Perbandingan
+              </th>
+              <th class="py-5 px-6 font-display font-extrabold text-base text-white bg-gurijo-green w-1/4">
+                <div class="flex items-center justify-between gap-2">
+                  <span>GURIJO</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-gurijo-orange text-white text-[10px] font-bold uppercase tracking-wider">Produk Kami</span>
+                </div>
+              </th>
+              <th class="py-5 px-6 font-display font-bold text-base text-gurijo-green bg-gurijo-cream/40 w-1/4 border-l border-gurijo-green/10">
+                GIM BORI
+              </th>
+              <th class="py-5 px-6 font-display font-bold text-base text-gurijo-green bg-gurijo-cream/40 w-1/4 border-l border-gurijo-green/10">
+                ESSENLI
+              </th>
+            </tr>
+          </thead>
+          <tbody id="competitor-table-body" class="divide-y divide-gurijo-green/10 text-sm">
+            <!-- Populated dynamically from PRODUCT_DATA.competitors -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Responsive Comparison Cards -->
+      <div id="competitor-mobile-cards" class="md:hidden space-y-6">
+        <!-- Populated dynamically from PRODUCT_DATA.competitors -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         EDITORIAL FOOTER
+         =================================================================== -->
+    <footer class="bg-gurijo-cream border-t border-gurijo-green/10 py-12">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gurijo-green text-gurijo-cream flex items-center justify-center font-display font-extrabold text-sm">
+            G
+          </div>
+          <div>
+            <p class="font-display font-bold text-gurijo-green text-base">PRAKTIS — GURIJO (Gurih &amp; Ijo!)</p>
+            <p class="text-xs text-gurijo-green/65">Taburan Sayuran Kering Siap Pakai • Kemasan Tabung 30g</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-gurijo-green/75">
+          <button type="button" onclick="returnToHeroShowcase()" class="btn-interactive hover:text-gurijo-orange px-2 py-1">Showcase Utama</button>
+          <button type="button" onclick="scrollToSection('praktis-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">PRAKTIS</button>
+          <button type="button" onclick="scrollToSection('composition-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">Komposisi</button>
+          <button type="button" onclick="scrollToSection('bmc-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">9 BMC</button>
+          <button type="button" onclick="scrollToSection('nutrition-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">Gizi</button>
+          <button type="button" onclick="scrollToSection('why-gurijo-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">Keunggulan</button>
+          <button type="button" onclick="scrollToSection('competitor-section', this)" class="btn-interactive hover:text-gurijo-orange px-2 py-1">Kompetitor</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick Floating Back-to-Top Button -->
+  <button
+    type="button"
+    id="back-to-top-btn"
+    onclick="scrollToTop()"
+    aria-label="Kembali ke atas halaman"
+    class="btn-interactive fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-full bg-gurijo-green text-white shadow-editorial border border-white/15 items-center justify-center hover:bg-gurijo-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-gurijo-orange"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd" />
+    </svg>
+  </button>
+
+  <!-- =====================================================================
+       INGREDIENT DETAIL MODAL (WITH FOCUS TRAP & ESCAPE CLOSE)
+       ===================================================================== -->
+  <div id="ingredient-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-gurijo-greenDark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-lenis-prevent>
+    <div id="modal-panel" class="bg-gurijo-surface rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-gurijo-green/15 transform transition-all">
+      <div id="modal-content" class="p-6 sm:p-8 space-y-6 max-h-[88vh] overflow-y-auto">
+        <!-- Populated dynamically when an ingredient card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CENTRALIZED PRODUCT & BMC DATA + INTERACTIVE APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * IMAGE LOADING, THUMBNAIL FALLBACK & VECTOR JAR RENDERERS
+     * Declared early on window so inline onload/onerror handlers never fail.
+     * =========================================================================
+     */
+    function handleImageLoaded(imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.remove('opacity-0');
+      imgEl.classList.add('opacity-100');
+      const wrapper = imgEl.closest('.img-loader-wrap');
+      if (wrapper) {
+        const skeleton = wrapper.querySelector('.skeleton-layer');
+        if (skeleton) skeleton.style.display = 'none';
+      }
+    }
+
+    function handleImageError(imgEl) {
+      if (!imgEl) return;
+      const altSrc = imgEl.getAttribute('data-alt-src');
+      if (altSrc && imgEl.dataset.triedAlt !== 'true') {
+        imgEl.dataset.triedAlt = 'true';
+        imgEl.src = altSrc;
+        return;
+      }
+      const wrapper = imgEl.closest('.img-loader-wrap');
+      if (wrapper) {
+        const skeleton = wrapper.querySelector('.skeleton-layer');
+        const fallback = wrapper.querySelector('.fallback-layer');
+        if (skeleton) skeleton.style.display = 'none';
+        if (fallback) fallback.style.display = 'flex';
+      }
+      imgEl.style.display = 'none';
+    }
+
+    function handleThumbFallback(imgEl, fallbackEmoji) {
+      if (!imgEl) return;
+      const altSrc = imgEl.getAttribute('data-alt-src');
+      if (altSrc && imgEl.dataset.triedAlt !== 'true') {
+        imgEl.dataset.triedAlt = 'true';
+        imgEl.src = altSrc;
+        return;
+      }
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">${fallbackEmoji}</span>`;
+      }
+    }
+
+    window.handleImageLoaded = handleImageLoaded;
+    window.handleImageError = handleImageError;
+    window.handleThumbFallback = handleThumbFallback;
+
+    /**
+     * =========================================================================
+     * CENTRALIZED SINGLE SOURCE OF TRUTH: PRODUCT_DATA (PRAKTIS & GURIJO BMC)
+     * =========================================================================
+     */
+    const PRODUCT_DATA = {
+      // 0. 7 Nilai Interaktif P-R-A-K-T-I-S
+      praktisItems: [
+        {
+          letter: 'P',
+          indexLabel: '01 / 07',
+          shortLabel: 'Produk Terjangkau & Praktis',
+          title: 'Produk Terjangkau dan Praktis',
+          tag: 'Rp29.900 / 30gr',
+          description: 'Produk taburan sayuran terjangkau (hanya 29.900 per 30gr) dan siap pakai yang mudah ditambahkan ke berbagai hidangan.',
+          visualType: 'jar'
+        },
+        {
+          letter: 'R',
+          indexLabel: '02 / 07',
+          shortLabel: 'Rasa Lezat & Gurih',
+          title: 'Rasa Lezat dan Gurih',
+          tag: 'Ramah Picky Eater & Anak Kos',
+          description: 'Rasa lezat dan gurih, sangat cocok bagi anak-anak yang kurang suka sayuran maupun anak kos yang mengutamakan kelezatan makanan.',
+          visualType: 'icon',
+          emoji: '😋'
+        },
+        {
+          letter: 'A',
+          indexLabel: '03 / 07',
+          shortLabel: 'Alami Tanpa Pengawet',
+          title: 'Alami',
+          tag: 'Petani Lokal • Tanpa Pengawet',
+          description: 'Alami, diambil dari sayuran yang dipetik langsung oleh petani lokal dan tanpa pengawet buatan.',
+          visualType: 'icon',
+          emoji: '🌱'
+        },
+        {
+          letter: 'K',
+          indexLabel: '04 / 07',
+          shortLabel: 'Kaya Nutrisi',
+          title: 'Kaya Nutrisi',
+          tag: 'Serat & Vitamin A, B6, C, K, Folat',
+          description: 'Menghadirkan alternatif pelengkap makanan yang tinggi akan serat dan vitamin (A, B6, C, K, dan Folat).',
+          visualType: 'icon',
+          emoji: '✨'
+        },
+        {
+          letter: 'T',
+          indexLabel: '05 / 07',
+          shortLabel: 'Tiga Kombinasi Sayuran',
+          title: 'Tiga Kombinasi Sayuran Pilihan',
+          tag: 'Bayam • Wortel • Brokoli',
+          description: 'Tiga kombinasi sayuran pilihan, yakni bayam, wortel, dan brokoli. Memadukan berbagai kandungan nutrisi, dan peningkatan estetika produk melalui warna yang menarik.',
+          visualType: 'veggies'
+        },
+        {
+          letter: 'I',
+          indexLabel: '06 / 07',
+          shortLabel: 'Inovatif',
+          title: 'Inovatif',
+          tag: 'Inovasi Taburan Sayur',
+          description: 'Menghadirkan inovasi pengolahan sayuran menjadi taburan praktis dengan cita rasa gurih sebagai alternatif konsumsi sayuran secara langsung.',
+          visualType: 'icon',
+          emoji: '💡'
+        },
+        {
+          letter: 'S',
+          indexLabel: '07 / 07',
+          shortLabel: 'Sat-set Tanpa Ribet',
+          title: 'Sat-set Tanpa Ribet',
+          tag: 'Tinggal Tabur & Nikmati',
+          description: 'Tidak perlu repot mencuci, memotong, dan mengolah sayuran. Cukup taburkan GURIJO pada hidangan favorit dan nikmati.',
+          visualType: 'icon',
+          emoji: '⚡'
+        }
+      ],
+
+      // 1. Single Source of Truth Komposisi Produk (Formulasi Utama & Berbumbu)
+      formulations: {
+        main: {
+          key: 'main',
+          badge: 'Formulasi Utama • 100% Sayuran Kering',
+          title: 'Komposisi Utama Kemasan 30 Gram',
+          note: 'Formulasi utama menggunakan 100% komposisi tiga sayuran kering pilihan (Brokoli kering 35%, Bayam kering 30%, Wortel kering 35%) untuk kemasan 30 gram.',
+          bmcConnection: 'Terhubung langsung dengan Key Resources (pasokan brokoli, bayam, dan wortel segar petani lokal) & Value Propositions (tiga kombinasi sayuran pilihan kaya nutrisi).',
+          totalPercentage: 100,
+          totalWeightGrams: 30,
+          items: [
+            {
+              id: 'brokoli',
+              ingredientModalId: 1,
+              name: 'Brokoli Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/brokoli.png',
+              altImageUrl: './img/brokoli.jpg',
+              icon: '🥦',
+              barColor: '#244B2A',
+              badgeBg: 'bg-gurijo-green text-white',
+              percentage: 35,
+              weightGrams: 10.5,
+              role: 'Memberikan tekstur renyah khas sayuran hijau serta potensi serat pangan dan Vitamin A, B6, C, K, dan Folat.'
+            },
+            {
+              id: 'bayam',
+              ingredientModalId: 2,
+              name: 'Bayam Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/bayam.png',
+              altImageUrl: './img/bayam.jpg',
+              icon: '🥬',
+              barColor: '#3E7B37',
+              badgeBg: 'bg-gurijo-greenSoft text-gurijo-green',
+              percentage: 30,
+              weightGrams: 9,
+              role: 'Menghadirkan warna hijau alami pada taburan serta potensi kandungan serat, zat besi, Folat, dan Vitamin A, C, K.'
+            },
+            {
+              id: 'wortel',
+              ingredientModalId: 3,
+              name: 'Wortel Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/wortel.png',
+              altImageUrl: './img/wortel.jpg',
+              icon: '🥕',
+              barColor: '#F28C28',
+              badgeBg: 'bg-gurijo-orange text-white',
+              percentage: 35,
+              weightGrams: 10.5,
+              role: 'Memberikan sentuhan warna oranye alami, rasa gurih-manis ringan sayuran, serta potensi serat dan Vitamin A, B6, C, K, dan Folat.'
+            }
+          ]
+        },
+        seasoned: {
+          key: 'seasoned',
+          badge: 'Prototipe Pengembangan • Formulasi Berbumbu',
+          title: 'Opsi Formulasi Berbumbu (30 Gram)',
+          note: 'Opsi prototipe yang memadukan 85% sayuran kering pilihan (Brokoli 30%, Bayam 25%, Wortel 30%) dengan 15% bumbu alami (Bawang putih bubuk 5%, Bawang bombai bubuk 5%, Kaldu jamur 5%).',
+          bmcConnection: 'Mendukung Value Propositions (cita rasa gurih alami untuk anak-anak & anak kos) dan Key Activities (riset formulasi rasa tanpa pengawet buatan).',
+          totalPercentage: 100,
+          totalWeightGrams: 30,
+          items: [
+            {
+              id: 'brokoli-seasoned',
+              ingredientModalId: 1,
+              name: 'Brokoli Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/brokoli.png',
+              altImageUrl: './img/brokoli.jpg',
+              icon: '🥦',
+              barColor: '#244B2A',
+              badgeBg: 'bg-gurijo-green text-white',
+              percentage: 30,
+              weightGrams: 9,
+              role: 'Komponen utama sayuran hijau dengan kerenyahan alami dan potensi Vitamin A, B6, C, K, dan Folat.'
+            },
+            {
+              id: 'bayam-seasoned',
+              ingredientModalId: 2,
+              name: 'Bayam Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/bayam.png',
+              altImageUrl: './img/bayam.jpg',
+              icon: '🥬',
+              barColor: '#3E7B37',
+              badgeBg: 'bg-gurijo-greenSoft text-gurijo-green',
+              percentage: 25,
+              weightGrams: 7.5,
+              role: 'Menjaga kekayaan warna hijau alami dan potensi serat, zat besi, serta Folat.'
+            },
+            {
+              id: 'wortel-seasoned',
+              ingredientModalId: 3,
+              name: 'Wortel Kering',
+              category: 'Sayuran Utama',
+              imageUrl: './img/wortel.png',
+              altImageUrl: './img/wortel.jpg',
+              icon: '🥕',
+              barColor: '#F28C28',
+              badgeBg: 'bg-gurijo-orange text-white',
+              percentage: 30,
+              weightGrams: 9,
+              role: 'Memberikan warna oranye cerah alami serta keseimbangan rasa sayuran.'
+            },
+            {
+              id: 'bawang-putih',
+              ingredientModalId: 4,
+              name: 'Bawang Putih Bubuk',
+              category: 'Bumbu Prototipe',
+              imageUrl: null,
+              icon: '🧄',
+              barColor: '#8B6F47',
+              badgeBg: 'bg-gurijo-creamDark text-gurijo-green',
+              percentage: 5,
+              weightGrams: 1.5,
+              role: 'Memberikan aroma gurih hangat yang menggugah selera pada nasi, mie, maupun lauk harian.'
+            },
+            {
+              id: 'bawang-bombai',
+              ingredientModalId: 4,
+              name: 'Bawang Bombai Bubuk',
+              category: 'Bumbu Prototipe',
+              imageUrl: null,
+              icon: '🧅',
+              barColor: '#B8894A',
+              badgeBg: 'bg-gurijo-creamDark text-gurijo-green',
+              percentage: 5,
+              weightGrams: 1.5,
+              role: 'Menambah kedalaman rasa gurih-manis aromatik yang ramah di lidah anak-anak.'
+            },
+            {
+              id: 'kaldu-jamur',
+              ingredientModalId: 4,
+              name: 'Kaldu Jamur',
+              category: 'Bumbu Prototipe',
+              imageUrl: null,
+              icon: '🍄',
+              barColor: '#5B7052',
+              badgeBg: 'bg-gurijo-greenLight text-gurijo-green',
+              percentage: 5,
+              weightGrams: 1.5,
+              role: 'Penguat rasa umami alami sehingga taburan terasa lebih lezat tanpa pengawet buatan.'
+            }
+          ]
+        }
+      },
+
+      // 2. Potensi Kandungan Gizi Bahan Baku Sayuran (Vitamin A, B6, C, K, dan Folat)
+      nutritionalPotential: [
+        {
+          id: 'serat',
+          title: 'Serat Pangan Sayuran',
+          source: 'Berasal dari brokoli, bayam, dan wortel',
+          description: 'Potensi kandungan serat alami dari perpaduan tiga sayuran utama yang membantu melengkapi asupan serat harian dalam bentuk taburan praktis.',
+          labValue: null,
+          labPlaceholder: 'Menunggu hasil uji lab'
+        },
+        {
+          id: 'vitamin-ab6ck',
+          title: 'Vitamin A, B6, C, dan K',
+          source: 'Potensi vitamin alami bahan baku sayuran',
+          description: 'Ketiga sayuran utama (brokoli, bayam, dan wortel) secara alami memiliki potensi kandungan beragam vitamin esensial yaitu Vitamin A, B6, C, dan K.',
+          labValue: null,
+          labPlaceholder: 'Menunggu hasil uji lab'
+        },
+        {
+          id: 'folat',
+          title: 'Folat',
+          source: 'Potensi kandungan dari sayuran hijau',
+          description: 'Brokoli dan bayam sebagai sayuran hijau penyusun produk dikenal memiliki potensi kandungan folat alami dari bahan bakunya.',
+          labValue: null,
+          labPlaceholder: 'Menunggu hasil uji lab'
+        },
+        {
+          id: 'zat-besi',
+          title: 'Zat Besi',
+          source: 'Potensi mineral dari bayam & sayuran hijau',
+          description: 'Bahan baku sayuran hijau seperti bayam menyimpan potensi kandungan mineral zat besi alami sebagai bagian dari nutrisi sayuran.',
+          labValue: null,
+          labPlaceholder: 'Menunggu hasil uji lab'
+        }
+      ],
+
+      // 3. Kenapa Harus GURIJO? (5 Keunggulan berdasarkan dokumen BMC)
+      strengths: [
+        {
+          code: 'A',
+          title: 'Bahan Baku Sayuran Lokal',
+          description: 'GURIJO menggunakan bahan baku sayuran alami yang diperoleh dari petani lokal, sehingga turut mendukung pemberdayaan petani dan pemanfaatan hasil pertanian dalam negeri.',
+          highlight: 'Pemberdayaan Petani Lokal'
+        },
+        {
+          code: 'B',
+          title: 'Praktis untuk Mengonsumsi Sayuran',
+          description: 'GURIJO menawarkan cara praktis untuk mengonsumsi sayuran melalui produk taburan siap pakai yang tetap mempertahankan kandungan serat dan vitamin dari bahan bakunya.',
+          highlight: 'Siap Tabur Kapan Saja'
+        },
+        {
+          code: 'C',
+          title: 'Alternatif bagi Picky Eater',
+          description: 'GURIJO menjadi alternatif bagi individu yang kurang menyukai sayuran melalui inovasi olahan sayuran dengan cita rasa gurih dan lebih menarik.',
+          highlight: 'Ramah untuk Picky Eater'
+        },
+        {
+          code: 'D',
+          title: 'Inovasi Pangan Lokal',
+          description: 'GURIJO menghadirkan inovasi pangan lokal bernilai tambah dengan mengolah sayuran menjadi produk praktis yang memiliki potensi daya saing di pasar makanan sehat.',
+          highlight: 'Pangan Lokal Bernilai Tambah'
+        },
+        {
+          code: 'E',
+          title: 'Kemasan Praktis',
+          description: 'GURIJO menggunakan kemasan tabung yang praktis dan mudah digunakan, sehingga produk mudah disimpan, dibawa, serta diaplikasikan sebagai taburan pada berbagai jenis makanan.',
+          highlight: 'Kemasan Tabung 30g'
+        }
+      ],
+
+      // 3B. 9 Elemen Business Model Canvas (BMC)
+      bmcBlocks: [
+        {
+          number: '01',
+          name: 'Customer Segments',
+          subtitle: 'Segmen Pelanggan',
+          linkedToComposition: false,
+          summary: 'Anak-anak yang kurang menyukai sayuran (picky eater), orang tua yang mencari pelengkap gizi praktis untuk keluarga, serta anak kos / mahasiswa yang mengutamakan kepraktisan dan kelezatan makanan.'
+        },
+        {
+          number: '02',
+          name: 'Value Propositions',
+          subtitle: 'Proposisi Nilai Utama',
+          linkedToComposition: true,
+          linkTag: 'Terhubung ke Komposisi 3 Sayuran',
+          summary: 'Taburan sayuran kering siap pakai dari kombinasi terukur Brokoli (35%), Bayam (30%), dan Wortel (35%) yang kaya serat serta Vitamin A, B6, C, K, dan Folat—praktis, gurih, alami tanpa pengawet buatan, dalam kemasan tabung 30g.'
+        },
+        {
+          number: '03',
+          name: 'Channels',
+          subtitle: 'Saluran Distribusi',
+          linkedToComposition: false,
+          summary: 'Penjualan langsung (direct selling), media sosial & katalog digital interaktif, marketplace online, serta titip jual di kantin kampus, toko oleh-oleh, dan minimarket lokal.'
+        },
+        {
+          number: '04',
+          name: 'Customer Relationships',
+          subtitle: 'Hubungan Pelanggan',
+          linkedToComposition: false,
+          summary: 'Edukasi kreatif cara menyajikan sayur untuk anak & anak kos, promo paket hemat bundling, layanan pemesanan responsif, serta pengumpulan ulasan rasa untuk pengembangan varian.'
+        },
+        {
+          number: '05',
+          name: 'Revenue Streams',
+          subtitle: 'Arus Pendapatan',
+          linkedToComposition: false,
+          summary: 'Penjualan produk utama kemasan tabung 30 gram dengan harga terjangkau Rp29.900 / 30 gram, paket bundling keluarga/anak kos, serta pengembangan varian rasa baru.'
+        },
+        {
+          number: '06',
+          name: 'Key Resources',
+          subtitle: 'Sumber Daya Utama',
+          linkedToComposition: true,
+          linkTag: 'Sumber Bahan Komposisi',
+          summary: 'Pasokan sayuran segar berkualitas dari petani lokal (brokoli, bayam, wortel), formulasi takaran 30 gram (10,5g brokoli, 9g bayam, 10,5g wortel), peralatan pengeringan higienis, dan kemasan tabung bersegel.'
+        },
+        {
+          number: '07',
+          name: 'Key Activities',
+          subtitle: 'Aktivitas Utama',
+          linkedToComposition: false,
+          summary: 'Sortasi dan pencucian sayuran segar, proses pengeringan terkontrol untuk menjaga warna dan nutrisi, penimbangan proporsi 30g, pengemasan tabung, serta pemasaran digital.'
+        },
+        {
+          number: '08',
+          name: 'Key Partnerships',
+          subtitle: 'Kemitraan Utama',
+          linkedToComposition: false,
+          summary: 'Petani sayuran lokal sebagai pemasok bahan baku utama, penyedia kemasan tabung food-grade, mitra logistik pengiriman, serta reseller/kantin sekitar area kampus.'
+        },
+        {
+          number: '09',
+          name: 'Cost Structure',
+          subtitle: 'Struktur Biaya',
+          linkedToComposition: false,
+          summary: 'Pengadaan bahan baku sayuran segar & bumbu alami, biaya operasional proses pengeringan dan pengemasan tabung 30g, serta biaya promosi dan distribusi.'
+        }
+      ],
+
+      // 4. Perbandingan Kompetitor
+      competitors: {
+        brands: [
+          { key: 'gurijo', name: 'GURIJO', badge: 'Produk Kami', isPrimary: true },
+          { key: 'gimbori', name: 'GIM BORI', badge: 'Kompetitor 01', isPrimary: false },
+          { key: 'essenli', name: 'ESSENLI', badge: 'Kompetitor 02', isPrimary: false }
+        ],
+        aspects: [
+          {
+            aspect: 'Bahan utama',
+            gurijo: 'Brokoli, wortel, bayam',
+            gimbori: 'Nori, bawang goreng, biji wijen',
+            essenli: 'Jenis sayuran tertentu sesuai varian'
+          },
+          {
+            aspect: 'Kandungan serat',
+            gurijo: 'Potensi serat dari tiga sayuran',
+            gimbori: 'Potensi serat dari nori',
+            essenli: 'Potensi serat dari sayuran tertentu'
+          },
+          {
+            aspect: 'Kandungan vitamin',
+            gurijo: 'Vitamin A, B6, C, K, Folat, zat besi',
+            gimbori: 'Vitamin A, C, E',
+            essenli: 'Bergantung pada jenis sayuran'
+          },
+          {
+            aspect: 'Bahan alami',
+            gurijo: 'Sayuran asli dengan penambah rasa gurih',
+            gimbori: 'Penambah rasa gurih',
+            essenli: 'Pelengkap nutrisi makanan'
+          },
+          {
+            aspect: 'Harga',
+            gurijo: 'Rp29.900 / 30 gram',
+            gimbori: 'Rp12.300–Rp18.500 / 30 gram',
+            essenli: 'Rp16.000'
+          }
+        ]
+      },
+
+      // 5. Varian Produk GURIJO
+      variants: {
+        original: {
+          id: 'original',
+          name: 'GURIJO Original',
+          tagline: 'Sayur Dalam Setiap Tabur!',
+          netWeight: '30 gram',
+          priceLabel: 'Rp29.900 / 30 gram',
+          lidLabel: 'Tutup Hijau Khas',
+          imageUrl: './img/gurijo-original.png',
+          altImageUrl: './img/gurijo-original.png.png',
+          description: 'Varian utama GURIJO yang memadukan brokoli kering (35%), bayam kering (30%), dan wortel kering (35%) dalam kemasan tabung praktis 30 gram.',
+          flavorNotes: ['Brokoli, Bayam & Wortel', 'Potensi Serat & Vitamin', 'Kemasan Tabung 30g'],
+          pairings: [
+            { dish: 'Nasi Putih Hangat', note: 'Taburkan 1–2 sendok teh di atas nasi pulen hangat untuk sensasi gurih renyah seketika.' },
+            { dish: 'Bubur Ayam & Sup', note: 'Menambah kontras tekstur renyah sayuran hijau di atas kuah atau bubur hangat.' },
+            { dish: 'Menu Bekal Anak / Picky Eater', note: 'Cara praktis mengenalkan rasa sayuran dengan cita rasa gurih yang lebih menarik.' }
+          ]
+        },
+        pedas: {
+          id: 'pedas',
+          name: 'GURIJO Pedas',
+          tagline: 'Lebih Nampol!',
+          netWeight: '30 gram',
+          priceLabel: 'Kemasan Tabung 30g',
+          lidLabel: 'Tutup Oranye Cerah',
+          imageUrl: './img/gurijo-pedas.png',
+          altImageUrl: './img/gurijo-pedas.png.png',
+          description: 'Varian bertutup oranye terang yang memadukan kerenyahan taburan sayuran khas GURIJO dengan sentuhan pedas hangat dari cabai merah pilihan, memberikan sensasi rasa lebih nampol pada setiap hidangan.',
+          flavorNotes: ['Pedas Nampol', 'Sayuran Kering Renyah', 'Kemasan Tabung 30g'],
+          pairings: [
+            { dish: 'Mi Goreng & Mi Kuah', note: 'Memberikan tendangan pedas gurih dan kerenyahan sayur pada semangkuk mi favorit.' },
+            { dish: 'Nasi Goreng & Ayam Geprek', note: 'Memperkaya aroma cabai dan tekstur garing di setiap suapan.' },
+            { dish: 'Bakso & Tahu Krispi', note: 'Cocok sebagai taburan ekstra bagi pencinta rasa pedas hangat.' }
+          ]
+        },
+        bawang: {
+          id: 'bawang',
+          name: 'GURIJO Bawang Goreng',
+          tagline: 'Aroma Bawang Goreng!',
+          netWeight: '30 gram',
+          priceLabel: 'Kemasan Tabung 30g',
+          lidLabel: 'Tutup Cokelat Keemasan',
+          imageUrl: './img/gurijo-bawang.png',
+          altImageUrl: './img/gurijo-bawang.png.png',
+          description: 'Kombinasi taburan sayuran GURIJO dengan kerenyahan bawang merah dan bawang putih goreng keemasan yang menghadirkan aroma harum klasik khas masakan rumahan Indonesia.',
+          flavorNotes: ['Harum Bawang Goreng', 'Sayuran Kering Renyah', 'Kemasan Tabung 30g'],
+          pairings: [
+            { dish: 'Soto & Rawon', note: 'Perpaduan aroma bawang goreng keemasan dan taburan sayur menyatu harmonis dengan kuah rempah.' },
+            { dish: 'Nasi Uduk & Nasi Kuning', note: 'Melengkapi sajian nasi berbumbu tradisional dengan kerenyahan ekstra.' },
+            { dish: 'Lontong Sayur & Opor', note: 'Menghadirkan wangi bawang goreng klasik yang menggugah selera.' }
+          ]
+        }
+      },
+
+      // 6. Rincian Bahan Baku (Unique IDs)
+      ingredients: [
+        {
+          id: 1,
+          name: 'Brokoli Kering',
+          category: 'Sayuran Utama',
+          imageUrl: './img/brokoli.png',
+          altImageUrl: './img/brokoli.jpg',
+          fallbackIcon: '🥦',
+          characteristics: 'Bunga dan batang brokoli pilihan (35% atau 10,5g pada formulasi utama 30g) yang dikeringkan secara terkontrol untuk mempertahankan warna hijau alami serta kerenyahannya.',
+          role: 'Memberikan tekstur renyah khas dan potensi kandungan serat pangan serta Vitamin A, B6, C, K, dan Folat.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Proporsi Kemasan 30g', value: '35% (10,5 gram) — Formulasi Utama' },
+            { label: 'Potensi Kandungan Alami', value: 'Serat, Vitamin A, B6, C, K, Folat' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Bayam Kering',
+          category: 'Sayuran Utama',
+          imageUrl: './img/bayam.png',
+          altImageUrl: './img/bayam.jpg',
+          fallbackIcon: '🥬',
+          characteristics: 'Daun bayam segar pilihan dari petani lokal (30% atau 9g pada formulasi utama 30g) yang melalui proses sortasi dan pengeringan higienis.',
+          role: 'Menghadirkan warna hijau segar pada taburan serta potensi kandungan serat, zat besi, Folat, dan Vitamin A, C, K.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Proporsi Kemasan 30g', value: '30% (9 gram) — Formulasi Utama' },
+            { label: 'Potensi Kandungan Alami', value: 'Serat, Zat Besi, Folat, Vitamin A, C, K' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Wortel Kering',
+          category: 'Sayuran Utama',
+          imageUrl: './img/wortel.png',
+          altImageUrl: './img/wortel.jpg',
+          fallbackIcon: '🥕',
+          characteristics: 'Potongan wortel segar berwarna oranye cerah (35% atau 10,5g pada formulasi utama 30g) yang dikeringkan hingga renyah untuk menyeimbangkan rasa gurih.',
+          role: 'Memperkaya komposisi visual tiga sayuran serta berkontribusi pada potensi serat dan Vitamin A, B6, C, K, dan Folat.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Proporsi Kemasan 30g', value: '35% (10,5 gram) — Formulasi Utama' },
+            { label: 'Potensi Kandungan Alami', value: 'Serat, Vitamin A, B6, C, K, Folat' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        },
+        {
+          id: 4,
+          name: 'Bumbu Alami Prototipe (Bawang & Kaldu Jamur)',
+          category: 'Bumbu & Varian',
+          imageUrl: null,
+          fallbackIcon: '🧂',
+          characteristics: 'Kombinasi bawang putih bubuk (5% / 1,5g), bawang bombai bubuk (5% / 1,5g), dan kaldu jamur (5% / 1,5g) pada opsi formulasi berbumbu.',
+          role: 'Menyatukan cita rasa alami brokoli, bayam, dan wortel agar semakin gurih dan menarik bagi anak-anak maupun anak kos.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Takaran Opsi Berbumbu', value: 'Total 15% (4,5 gram dari 30g)' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        },
+        {
+          id: 5,
+          name: 'Cabai Merah Pilihan (Varian Pedas)',
+          category: 'Bumbu & Varian',
+          imageUrl: null,
+          fallbackIcon: '🌶️',
+          characteristics: 'Cabai merah pilihan yang dikeringkan dan dihaluskan dengan tingkat kepedasan terukur.',
+          role: 'Memberikan sensasi pedas hangat yang nampol khusus pada varian GURIJO Pedas.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Keterangan Varian', value: 'Khusus varian GURIJO Pedas' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        },
+        {
+          id: 6,
+          name: 'Bawang Merah & Putih Goreng',
+          category: 'Bumbu & Varian',
+          imageUrl: null,
+          fallbackIcon: '🧅',
+          characteristics: 'Irisan bawang pilihan yang digoreng hingga keemasan untuk menghadirkan aroma harum klasik.',
+          role: 'Memberikan aroma gurih khas masakan rumahan, terutama pada varian GURIJO Bawang Goreng.',
+          nutritionStatus: 'placeholder',
+          nutrition: [
+            { label: 'Keterangan Varian', value: 'Khusus varian GURIJO Bawang Goreng' },
+            { label: 'Data Kuantitatif Lab', value: 'Menunggu hasil uji lab' }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * VECTOR JAR FALLBACK & PRODUCT JAR RENDERERS
+     * =========================================================================
+     */
+    function buildBespokeJarSVG(variantKey) {
+      const styles = {
+        original: { lid: '#244B2A', pill: '#244B2A', wave: '#8DBE55', label: 'Original', accent: '🥬' },
+        pedas: { lid: '#F28C28', pill: '#D9381E', wave: '#F8B968', label: 'Pedas', accent: '🌶️' },
+        bawang: { lid: '#9E6229', pill: '#9E6229', wave: '#DFBE7A', label: 'Bawang Goreng', accent: '🧅' }
+      };
+      const s = styles[variantKey] || styles.original;
+      return `
+        <svg viewBox="0 0 220 300" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kemasan Tabung GURIJO ${s.label} 30g">
+          <rect x="28" y="42" width="164" height="244" rx="24" fill="#FFFDF9" stroke="#244B2A" stroke-opacity="0.22" stroke-width="2"/>
+          <rect x="32" y="46" width="156" height="44" rx="18" fill="#3B5B2B" fill-opacity="0.38"/>
+          <rect x="34" y="88" width="152" height="186" rx="10" fill="#FFF6E8"/>
+          <path d="M34 88H186V134C154 146 132 114 110 124C88 134 62 146 34 132Z" fill="${s.wave}"/>
+          <text x="110" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="27" fill="#244B2A">GURIJO</text>
+          <text x="110" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5" fill="#244B2A">— Gurih &amp; Ijo! —</text>
+          <rect x="52" y="182" width="116" height="22" rx="11" fill="${s.pill}"/>
+          <text x="110" y="196.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10.5" fill="#FFFFFF">${s.label}</text>
+          <text x="110" y="236" text-anchor="middle" font-size="28">${s.accent}🥕🥦</text>
+          <text x="110" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="7.5" fill="#244B2A" fill-opacity="0.75">Brokoli • Bayam • Wortel</text>
+          <text x="178" y="270" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" fill="#244B2A">30 g</text>
+          <rect x="24" y="10" width="172" height="36" rx="11" fill="${s.lid}"/>
+          <rect x="32" y="14" width="156" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.25"/>
+        </svg>
+      `;
+    }
+
+    function renderProductJarHTML(variantKey, sizeClass = 'w-full h-full') {
+      const v = PRODUCT_DATA.variants[variantKey] || PRODUCT_DATA.variants.original;
+      if (v.imageUrl) {
+        return `
+          <div class="img-loader-wrap relative ${sizeClass} flex items-center justify-center">
+            <div class="skeleton-layer skeleton-shimmer absolute inset-4 rounded-3xl"></div>
+            <img 
+              src="${v.imageUrl}" 
+              data-alt-src="${v.altImageUrl || ''}"
+              alt="${v.name} Kemasan Tabung ${v.netWeight}" 
+              onload="handleImageLoaded(this)"
+              onerror="handleImageError(this)"
+              class="opacity-0 transition-opacity duration-500 max-h-full max-w-full object-contain drop-shadow-2xl rounded-2xl relative z-10"
+            />
+            <div style="display:none;" class="fallback-layer w-full h-full items-center justify-center">
+              ${buildBespokeJarSVG(variantKey)}
+            </div>
+          </div>
+        `;
+      }
+      return buildBespokeJarSVG(variantKey);
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTIVE SECTION: P - R - A - K - T - I - S
+     * =========================================================================
+     */
+    let activePraktisLetter = null;
+    let isPraktisAnimating = false;
+
+    function buildPraktisSupportingVisual(item) {
+      if (item.visualType === 'jar') {
+        return `
+          <div class="w-24 h-28 sm:w-28 sm:h-32 shrink-0 flex items-center justify-center rounded-2xl bg-gurijo-cream border border-gurijo-green/12 p-2">
+            ${renderProductJarHTML('original')}
+          </div>
+        `;
+      }
+      if (item.visualType === 'veggies') {
+        return `
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-gurijo-cream border border-gurijo-green/12 flex items-center justify-center">
+              <img src="./img/bayam.png" data-alt-src="./img/bayam.jpg" alt="Bayam" onerror="handleThumbFallback(this, '🥬')" class="w-full h-full object-cover" />
+            </div>
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-gurijo-cream border border-gurijo-green/12 flex items-center justify-center">
+              <img src="./img/wortel.png" data-alt-src="./img/wortel.jpg" alt="Wortel" onerror="handleThumbFallback(this, '🥕')" class="w-full h-full object-cover" />
+            </div>
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-gurijo-cream border border-gurijo-green/12 flex items-center justify-center">
+              <img src="./img/brokoli.png" data-alt-src="./img/brokoli.jpg" alt="Brokoli" onerror="handleThumbFallback(this, '🥦')" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gurijo-cream border border-gurijo-green/12 flex items-center justify-center text-3xl sm:text-4xl">
+          <span>${item.emoji || '🌿'}</span>
+        </div>
+      `;
+    }
+
+    function renderPraktisInitialLetters() {
+      const row = document.getElementById('praktis-word-row');
+      if (!row) return;
+
+      row.innerHTML = PRODUCT_DATA.praktisItems.map(item => `
+        <button
+          type="button"
+          data-praktis-initial="${item.letter}"
+          onclick="selectPraktisLetter('${item.letter}')"
+          aria-label="Huruf ${item.letter}: ${item.title}"
+          class="praktis-letter-btn praktis-letter-initial group relative w-14 h-16 sm:w-20 sm:h-24 md:w-24 md:h-28 rounded-2xl sm:rounded-3xl bg-gurijo-cream border-2 border-gurijo-green/15 text-gurijo-green font-display font-extrabold text-3xl sm:text-5xl md:text-6xl flex flex-col items-center justify-center cursor-pointer shadow-xs focus:outline-none focus-visible:ring-4 focus-visible:ring-gurijo-orange/40"
+        >
+          <span>${item.letter}</span>
+          <span class="mt-1 w-1.5 h-1.5 rounded-full bg-gurijo-orange opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all"></span>
+        </button>
+      `).join('');
+
+      attachMotionToPraktisButtons('#praktis-word-row .praktis-letter-btn');
+    }
+
+    function renderPraktisVerticalNav() {
+      const nav = document.getElementById('praktis-vertical-nav');
+      if (!nav) return;
+
+      nav.innerHTML = PRODUCT_DATA.praktisItems.map(item => {
+        const isActive = item.letter === activePraktisLetter;
+        const btnClasses = isActive
+          ? 'bg-gurijo-orange text-white border-gurijo-orange shadow-md'
+          : 'bg-gurijo-cream/70 text-gurijo-green border-gurijo-green/10 hover:border-gurijo-orange/60 hover:bg-gurijo-cream';
+        const subClasses = isActive ? 'text-white/90' : 'text-gurijo-green/65';
+
+        return `
+          <button
+            type="button"
+            data-praktis-nav="${item.letter}"
+            aria-pressed="${isActive ? 'true' : 'false'}"
+            onclick="selectPraktisLetter('${item.letter}')"
+            class="praktis-letter-btn shrink-0 md:w-full flex items-center gap-3.5 px-3.5 py-2.5 sm:py-3 rounded-2xl border text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gurijo-orange ${btnClasses}"
+          >
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 ${
+              isActive ? 'bg-white/20 text-white' : 'bg-gurijo-surface text-gurijo-green border border-gurijo-green/10'
+            }">
+              ${item.letter}
+            </span>
+            <span class="hidden md:block text-xs font-semibold leading-snug line-clamp-2 ${subClasses}">
+              ${item.shortLabel}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      attachMotionToPraktisButtons('#praktis-vertical-nav .praktis-letter-btn');
+    }
+
+    function renderPraktisDetailContent(letter, animateEntrance = true) {
+      const panel = document.getElementById('praktis-detail-panel');
+      const item = PRODUCT_DATA.praktisItems.find(entry => entry.letter === letter);
+      if (!panel || !item) return;
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-gurijo-orange text-white font-display font-extrabold text-xs tracking-wider">
+              Huruf ${item.letter} • ${item.indexLabel}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-gurijo-greenLight text-gurijo-green text-xs font-bold">
+              ${item.tag}
+            </span>
+          </div>
+          <span class="text-xs font-semibold text-gurijo-green/55">Keunggulan PRAKTIS / GURIJO</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
+          <div class="space-y-3 max-w-2xl">
+            <div class="flex items-baseline gap-3">
+              <span class="font-display font-extrabold text-5xl sm:text-6xl text-gurijo-orange leading-none select-none">${item.letter}</span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-gurijo-green leading-tight">
+                ${item.title}
+              </h3>
+            </div>
+            <p class="text-base sm:text-lg text-gurijo-green/85 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          ${buildPraktisSupportingVisual(item)}
+        </div>
+
+        <div class="pt-5 border-t border-gurijo-green/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="text-gurijo-green/65">Klik huruf lain di sisi kiri untuk menjelajahi nilai berikutnya</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="stepPraktisLetter(-1)" class="btn-interactive px-3.5 py-1.5 rounded-full bg-gurijo-cream border border-gurijo-green/15 font-bold text-gurijo-green hover:border-gurijo-orange">
+              &larr; Sebelumnya
+            </button>
+            <button type="button" onclick="stepPraktisLetter(1)" class="btn-interactive px-3.5 py-1.5 rounded-full bg-gurijo-green text-white font-bold hover:bg-gurijo-greenDark">
+              Berikutnya &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (animateEntrance) {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion && window.Motion && typeof window.Motion.animate === 'function') {
+          window.Motion.animate(
+            panel,
+            { opacity: [0, 1], y: [14, 0] },
+            { duration: 0.38, easing: [0.22, 1, 0.36, 1] }
+          );
+        } else if (!prefersReducedMotion && window.gsap) {
+          gsap.fromTo(panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' });
+        }
+      }
+    }
+
+    function selectPraktisLetter(letter) {
+      if (isPraktisAnimating) return;
+
+      const initialStage = document.getElementById('praktis-initial-stage');
+      const splitStage = document.getElementById('praktis-split-stage');
+      const resetBtn = document.getElementById('praktis-reset-btn');
+      const promptText = document.getElementById('praktis-prompt-text');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (activePraktisLetter === null) {
+        activePraktisLetter = letter;
+        isPraktisAnimating = true;
+
+        const firstRects = {};
+        initialStage.querySelectorAll('[data-praktis-initial]').forEach(el => {
+          firstRects[el.getAttribute('data-praktis-initial')] = el.getBoundingClientRect();
+        });
+
+        initialStage.classList.add('hidden');
+        splitStage.classList.remove('hidden');
+        splitStage.classList.add('grid');
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('inline-flex');
+        if (promptText) {
+          promptText.textContent = 'Navigasi aktif — pilih huruf P-R-A-K-T-I-S untuk melihat tiap keunggulan';
+        }
+
+        renderPraktisVerticalNav();
+        renderPraktisDetailContent(letter, true);
+
+        if (!prefersReducedMotion && window.gsap) {
+          splitStage.querySelectorAll('[data-praktis-nav]').forEach((navEl, idx) => {
+            const code = navEl.getAttribute('data-praktis-nav');
+            const first = firstRects[code];
+            const last = navEl.getBoundingClientRect();
+            if (first && last.width > 0) {
+              const dx = first.left - last.left;
+              const dy = first.top - last.top;
+              gsap.fromTo(
+                navEl,
+                { x: dx, y: dy, opacity: 0.45 },
+                {
+                  x: 0,
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.62,
+                  delay: idx * 0.025,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                  onComplete: () => {
+                    if (idx === 6) isPraktisAnimating = false;
+                  }
+                }
+              );
+            }
+          });
+          setTimeout(() => { isPraktisAnimating = false; }, 750);
+        } else {
+          isPraktisAnimating = false;
+        }
+        return;
+      }
+
+      if (activePraktisLetter === letter) return;
+      activePraktisLetter = letter;
+      renderPraktisVerticalNav();
+      renderPraktisDetailContent(letter, true);
+    }
+
+    function stepPraktisLetter(delta) {
+      const items = PRODUCT_DATA.praktisItems;
+      const currentIdx = items.findIndex(i => i.letter === activePraktisLetter);
+      const nextIdx = (currentIdx + delta + items.length) % items.length;
+      selectPraktisLetter(items[nextIdx].letter);
+    }
+
+    function resetPraktisView() {
+      if (isPraktisAnimating || activePraktisLetter === null) return;
+      activePraktisLetter = null;
+
+      const initialStage = document.getElementById('praktis-initial-stage');
+      const splitStage = document.getElementById('praktis-split-stage');
+      const resetBtn = document.getElementById('praktis-reset-btn');
+      const promptText = document.getElementById('praktis-prompt-text');
+
+      splitStage.classList.add('hidden');
+      splitStage.classList.remove('grid');
+      initialStage.classList.remove('hidden');
+      resetBtn.classList.add('hidden');
+      resetBtn.classList.remove('inline-flex');
+      if (promptText) {
+        promptText.textContent = 'Pilih huruf untuk mengenal keunggulan GURIJO';
+      }
+
+      renderPraktisInitialLetters();
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && window.gsap) {
+        gsap.fromTo(
+          '#praktis-word-row .praktis-letter-btn',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    function attachMotionToPraktisButtons(selector) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion || !window.Motion) return;
+      const { hover, press, animate } = window.Motion;
+
+      document.querySelectorAll(selector).forEach(btn => {
+        if (btn.dataset.motionBound === 'true') return;
+        btn.dataset.motionBound = 'true';
+
+        if (typeof hover === 'function' && typeof animate === 'function') {
+          hover(btn, () => {
+            animate(btn, { y: -3, scale: 1.035 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] });
+            return () => animate(btn, { y: 0, scale: 1 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] });
+          });
+        }
+        if (typeof press === 'function' && typeof animate === 'function') {
+          press(btn, () => {
+            animate(btn, { scale: 0.94 }, { duration: 0.1 });
+            return () => animate(btn, { scale: 1.02 }, { duration: 0.16 });
+          });
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * RENDERERS: COMPOSITION (MAIN & SEASONED), NUTRITION, WHY, BMC & COMPETITORS
+     * =========================================================================
+     */
+    let activeFormulationKey = 'main';
+    let highlightBmcComposition = true;
+
+    function formatGramID(val) {
+      return Number.isInteger(val) ? `${val} gram` : `${val.toString().replace('.', ',')} gram`;
+    }
+
+    function switchCompositionFormulation(key) {
+      if (!PRODUCT_DATA.formulations[key]) return;
+      activeFormulationKey = key;
+
+      const mainBtn = document.getElementById('formulation-btn-main');
+      const seasonedBtn = document.getElementById('formulation-btn-seasoned');
+      if (mainBtn && seasonedBtn) {
+        const isMain = key === 'main';
+        mainBtn.setAttribute('aria-selected', isMain ? 'true' : 'false');
+        seasonedBtn.setAttribute('aria-selected', !isMain ? 'true' : 'false');
+        mainBtn.className = isMain
+          ? 'btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm bg-gurijo-green text-white shadow-xs'
+          : 'btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm text-gurijo-green hover:bg-gurijo-creamDark';
+        seasonedBtn.className = !isMain
+          ? 'btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm bg-gurijo-orange text-white shadow-xs'
+          : 'btn-interactive px-4 sm:px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm text-gurijo-green hover:bg-gurijo-creamDark';
+      }
+
+      const container = document.getElementById('composition-visual-grid');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="rounded-3xl bg-gurijo-cream border border-gurijo-green/15 p-6 sm:p-8 space-y-4">
+          <div class="w-48 h-5 rounded-full skeleton-shimmer"></div>
+          <div class="w-full h-6 rounded-full skeleton-shimmer"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+            <div class="h-44 rounded-2xl skeleton-shimmer"></div>
+            <div class="h-44 rounded-2xl skeleton-shimmer"></div>
+            <div class="h-44 rounded-2xl skeleton-shimmer"></div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        renderCompositionSection();
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion && window.gsap) {
+          gsap.fromTo(
+            '#composition-visual-grid .comp-item-card',
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.42, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+      }, 220);
+    }
+
+    function renderCompositionSection() {
+      const container = document.getElementById('composition-visual-grid');
+      if (!container) return;
+      const form = PRODUCT_DATA.formulations[activeFormulationKey] || PRODUCT_DATA.formulations.main;
+      const items = form.items;
+
+      container.innerHTML = `
+        <!-- Visual 30g Tube Proportion Bar -->
+        <div data-card-role="meter" class="motion-card rounded-3xl bg-gurijo-cream border border-gurijo-green/15 p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold mb-2 ${
+                form.key === 'main' ? 'bg-gurijo-green text-white' : 'bg-gurijo-orange text-white'
+              }">
+                ${form.badge}
+              </span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-gurijo-green">${form.title}</h3>
+              <p class="text-xs sm:text-sm text-gurijo-green/75 mt-1">${form.note}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span class="px-3.5 py-1.5 rounded-2xl bg-gurijo-surface border border-gurijo-green/15 text-xs font-extrabold text-gurijo-green">
+                Total: ${form.totalPercentage}% (${form.totalWeightGrams}g)
+              </span>
+            </div>
+          </div>
+
+          <!-- Segmented Proportional Meter -->
+          <div class="w-full h-7 rounded-full overflow-hidden flex bg-gurijo-surface border border-gurijo-green/15 p-1 gap-1" role="img" aria-label="Diagram proporsi komposisi ${form.title}">
+            ${items.map((item, i) => `
+              <div
+                class="comp-bar-fill h-full ${i === 0 ? 'rounded-l-full' : ''} ${i === items.length - 1 ? 'rounded-r-full' : ''} flex items-center justify-center text-[10px] sm:text-xs font-extrabold text-white px-1 truncate"
+                style="width: ${item.percentage}%; background-color: ${item.barColor};"
+                title="${item.name}: ${item.percentage}% (${formatGramID(item.weightGrams)})"
+              >
+                ${item.percentage >= 10 ? `${item.percentage}%` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Legend with Exact Percentages & Grams -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-gurijo-green/85">
+            ${items.map(item => `
+              <span class="inline-flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.barColor};"></span>
+                <span>${item.name}: <strong>${item.percentage}%</strong> (${formatGramID(item.weightGrams)})</span>
+              </span>
+            `).join('')}
+          </div>
+
+          <!-- BMC Link Callout -->
+          <div class="pt-3 border-t border-gurijo-green/10 flex items-center gap-2 text-xs text-gurijo-green/75">
+            <span class="px-2 py-0.5 rounded-md bg-gurijo-greenLight text-gurijo-green font-bold shrink-0">Koneksi BMC</span>
+            <span>${form.bmcConnection}</span>
+          </div>
+        </div>
+
+        <!-- Ingredient Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${items.map((item, idx) => `
+            <article
+              data-card-role="composition"
+              onclick="openIngredientModal(${item.ingredientModalId})"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIngredientModal(${item.ingredientModalId});}"
+              role="button"
+              tabindex="0"
+              class="comp-item-card motion-card group rounded-3xl bg-gurijo-cream border border-gurijo-green/10 p-6 sm:p-7 flex flex-col justify-between space-y-5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gurijo-orange"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-2xl bg-gurijo-surface border border-gurijo-green/10 overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    ${item.imageUrl ? `
+                      <img
+                        src="${item.imageUrl}"
+                        data-alt-src="${item.altImageUrl || ''}"
+                        alt="${item.name}"
+                        onerror="handleThumbFallback(this, '${item.icon}')"
+                        class="w-full h-full object-cover"
+                      />
+                    ` : `<span class="text-2xl sm:text-3xl leading-none">${item.icon}</span>`}
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold ${item.badgeBg}">
+                    ${item.category} • 0${idx + 1}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-gurijo-green group-hover:text-gurijo-orange transition-colors">${item.name}</h3>
+                  <p class="text-sm text-gurijo-green/80 leading-relaxed mt-2">${item.role}</p>
+                </div>
+              </div>
+
+              <!-- Exact Percentage & 30g Weight Breakdown -->
+              <div class="pt-4 border-t border-gurijo-green/10 grid grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-gurijo-surface border border-gurijo-green/10">
+                  <span class="text-[10px] uppercase tracking-wider text-gurijo-green/55 block">Persentase</span>
+                  <span class="font-display font-extrabold text-base text-gurijo-green mt-0.5 block">${item.percentage}%</span>
+                </div>
+                <div class="p-3 rounded-xl bg-gurijo-surface border border-gurijo-green/10">
+                  <span class="text-[10px] uppercase tracking-wider text-gurijo-green/55 block">Kemasan 30g</span>
+                  <span class="font-display font-extrabold text-base text-gurijo-orange mt-0.5 block">${formatGramID(item.weightGrams)}</span>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderNutritionSection() {
+      const grid = document.getElementById('nutrition-cards-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCT_DATA.nutritionalPotential.map((item, idx) => `
+        <article data-card-role="nutrition" class="motion-card ${idx % 2 === 1 ? 'sm:translate-y-2' : ''} rounded-3xl bg-gurijo-surface border border-gurijo-green/12 p-6 shadow-card flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-gurijo-greenLight text-gurijo-green text-[11px] font-bold">
+              ${item.source}
+            </span>
+            <h3 class="font-display font-extrabold text-xl text-gurijo-green">${item.title}</h3>
+            <p class="text-sm text-gurijo-green/80 leading-relaxed">${item.description}</p>
+          </div>
+
+          <div class="pt-3 border-t border-gurijo-green/10 flex items-center justify-between gap-2 text-xs">
+            <span class="text-gurijo-green/60">Data Uji Lab</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gurijo-cream font-semibold text-gurijo-green/80">
+              ${item.labValue || item.labPlaceholder}
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderWhyGurijoSection() {
+      const grid = document.getElementById('why-gurijo-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCT_DATA.strengths.map((s, idx) => `
+        <article data-card-role="strength" class="motion-card ${idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''} rounded-3xl bg-white/10 border border-white/15 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-2xl bg-gurijo-orange text-white font-display font-extrabold text-sm flex items-center justify-center">
+                ${s.code}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-gurijo-cream">
+                ${s.highlight}
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">${s.title}</h3>
+            <p class="text-sm text-gurijo-cream/85 leading-relaxed">${s.description}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleBmcCompositionLink() {
+      highlightBmcComposition = !highlightBmcComposition;
+      const toggleBtn = document.getElementById('bmc-highlight-toggle');
+      if (toggleBtn) {
+        toggleBtn.className = highlightBmcComposition
+          ? 'btn-interactive self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gurijo-green text-white border border-gurijo-green text-xs font-bold shadow-xs'
+          : 'btn-interactive self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gurijo-surface border border-gurijo-green/15 text-xs font-bold text-gurijo-green hover:border-gurijo-orange shadow-xs';
+      }
+      renderBmcSection();
+    }
+
+    function renderBmcSection() {
+      const grid = document.getElementById('bmc-grid');
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCT_DATA.bmcBlocks.map(block => {
+        const isHighlighted = highlightBmcComposition && block.linkedToComposition;
+        const cardStyle = isHighlighted
+          ? 'bg-gurijo-surface border-2 border-gurijo-orange shadow-editorial'
+          : 'bg-gurijo-surface border border-gurijo-green/12 shadow-card';
+
+        return `
+          <article data-card-role="bmc" class="motion-card rounded-3xl ${cardStyle} p-6 sm:p-7 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-9 h-9 rounded-xl ${isHighlighted ? 'bg-gurijo-orange text-white' : 'bg-gurijo-green text-white'} font-display font-extrabold text-xs flex items-center justify-center">
+                  ${block.number}
+                </span>
+                ${block.linkedToComposition ? `
+                  <span class="px-2.5 py-1 rounded-full bg-gurijo-orange/15 text-gurijo-orange text-[11px] font-bold">
+                    ${block.linkTag}
+                  </span>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-full bg-gurijo-cream text-[11px] font-semibold text-gurijo-green/70">
+                    ${block.subtitle}
+                  </span>
+                `}
+              </div>
+
+              <div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl text-gurijo-green">${block.name}</h3>
+                <p class="text-xs font-semibold text-gurijo-green/55 mt-0.5">${block.subtitle}</p>
+              </div>
+
+              <p class="text-sm text-gurijo-green/80 leading-relaxed">${block.summary}</p>
+            </div>
+
+            ${block.linkedToComposition ? `
+              <div class="pt-3 border-t border-gurijo-green/10 flex items-center justify-between text-xs">
+                <span class="text-gurijo-green/70 font-medium">Terhubung dengan komposisi 30g</span>
+                <button type="button" onclick="scrollToSection('composition-section', this)" class="btn-interactive font-bold text-gurijo-orange hover:text-gurijo-green">
+                  Lihat Takaran &uarr;
+                </button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCompetitorSection() {
+      const tbody = document.getElementById('competitor-table-body');
+      const mobileContainer = document.getElementById('competitor-mobile-cards');
+      if (!tbody || !mobileContainer) return;
+      const { brands, aspects } = PRODUCT_DATA.competitors;
+
+      tbody.innerHTML = aspects.map(row => `
+        <tr class="hover:bg-gurijo-cream/45 transition-colors">
+          <td class="py-4 px-6 font-display font-bold text-gurijo-green bg-gurijo-cream/35">
+            ${row.aspect}
+          </td>
+          <td class="py-4 px-6 bg-gurijo-green/[0.06] font-semibold text-gurijo-green border-x border-gurijo-green/15">
+            <div class="flex items-start gap-2">
+              <span class="text-gurijo-orange font-bold mt-0.5">•</span>
+              <span>${row.gurijo}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6 text-gurijo-green/80 border-l border-gurijo-green/10">
+            ${row.gimbori}
+          </td>
+          <td class="py-4 px-6 text-gurijo-green/80 border-l border-gurijo-green/10">
+            ${row.essenli}
+          </td>
+        </tr>
+      `).join('');
+
+      mobileContainer.innerHTML = brands.map(brand => {
+        const cardStyle = brand.isPrimary
+          ? 'bg-gurijo-green text-gurijo-cream border-gurijo-green shadow-editorial'
+          : 'bg-gurijo-surface text-gurijo-green border-gurijo-green/15 shadow-card';
+        const badgeStyle = brand.isPrimary
+          ? 'bg-gurijo-orange text-white'
+          : 'bg-gurijo-cream text-gurijo-green/75';
+        const dividerStyle = brand.isPrimary
+          ? 'divide-white/15 border-white/15'
+          : 'divide-gurijo-green/10 border-gurijo-green/10';
+        const labelStyle = brand.isPrimary ? 'text-gurijo-cream/70' : 'text-gurijo-green/60';
+
+        return `
+          <div data-card-role="competitor" class="motion-card rounded-3xl border p-6 space-y-4 ${cardStyle}">
+            <div class="flex items-center justify-between pb-3 border-b ${dividerStyle}">
+              <h3 class="font-display font-extrabold text-xl">${brand.name}</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeStyle}">${brand.badge}</span>
+            </div>
+            <dl class="divide-y ${dividerStyle} text-sm">
+              ${aspects.map(a => `
+                <div class="py-3 flex flex-col gap-1">
+                  <dt class="text-xs font-bold uppercase tracking-wider ${labelStyle}">${a.aspect}</dt>
+                  <dd class="font-semibold">${a[brand.key]}</dd>
+                </div>
+              `).join('')}
+            </dl>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * SHARED-ELEMENT FLIGHT TRANSITION (HERO <-> DETAIL VIEW)
+     * =========================================================================
+     */
+    let currentView = 'hero';
+    let isTransitioning = false;
+    let lenisInstance = null;
+
+    function openProductShowcase(targetSectionId = null) {
+      if (isTransitioning || currentView === 'detail') {
+        if (targetSectionId) scrollToSection(targetSectionId);
+        return;
+      }
+
+      isTransitioning = true;
+      currentView = 'detail';
+
+      const heroView = document.getElementById('hero-view');
+      const detailView = document.getElementById('detail-view');
+      const navbar = document.getElementById('navbar');
+      const heroJarBox = document.getElementById('hero-jar-box');
+      const navbarJarDock = document.getElementById('navbar-jar-dock');
+
+      const startRect = heroJarBox.getBoundingClientRect();
+
+      navbar.classList.remove('hidden');
+      detailView.classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      const endRect = navbarJarDock.getBoundingClientRect();
+
+      const flyClone = document.createElement('div');
+      flyClone.id = 'flying-jar-clone';
+      flyClone.style.width = `${startRect.width}px`;
+      flyClone.style.height = `${startRect.height}px`;
+      flyClone.style.transform = `translate3d(${startRect.left}px, ${startRect.top}px, 0) scale(1)`;
+      flyClone.innerHTML = buildBespokeJarSVG('original');
+
+      const activeHeroImg = heroJarBox.querySelector('img');
+      if (activeHeroImg && activeHeroImg.style.display !== 'none' && activeHeroImg.complete) {
+        const clonedImg = activeHeroImg.cloneNode(true);
+        clonedImg.classList.remove('opacity-0');
+        clonedImg.classList.add('opacity-100');
+        flyClone.innerHTML = '';
+        flyClone.className = 'flex items-center justify-center';
+        flyClone.appendChild(clonedImg);
+      }
+
+      document.body.appendChild(flyClone);
+      heroJarBox.style.opacity = '0';
+      navbarJarDock.style.opacity = '0';
+
+      const scaleRatio = endRect.width / startRect.width;
+
+      if (window.gsap) {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            heroView.classList.add('hidden');
+            heroJarBox.style.opacity = '1';
+            navbarJarDock.style.opacity = '1';
+            flyClone.remove();
+            isTransitioning = false;
+            if (lenisInstance) lenisInstance.start();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+            if (targetSectionId) scrollToSection(targetSectionId);
+          }
+        });
+
+        tl.to(heroView, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
+          .to(flyClone, {
+            x: endRect.left,
+            y: endRect.top,
+            scale: scaleRatio,
+            duration: 0.85,
+            ease: 'power3.inOut'
+          }, 0)
+          .fromTo(navbar, { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 0.25)
+          .fromTo(detailView,
+            { opacity: 0, y: 28, clipPath: 'circle(0% at 50% 45vh)' },
+            { opacity: 1, y: 0, clipPath: 'circle(150% at 50% 45vh)', duration: 0.9, ease: 'expo.out' },
+            0.15
+          );
+      } else {
+        heroView.classList.add('hidden');
+        heroJarBox.style.opacity = '1';
+        navbarJarDock.style.opacity = '1';
+        flyClone.remove();
+        isTransitioning = false;
+        if (targetSectionId) scrollToSection(targetSectionId);
+      }
+    }
+
+    function returnToHeroShowcase() {
+      if (isTransitioning || currentView === 'hero') return;
+      isTransitioning = true;
+      currentView = 'hero';
+
+      if (lenisInstance) lenisInstance.stop();
+      document.getElementById('back-to-top-btn').classList.add('hidden');
+      document.getElementById('back-to-top-btn').classList.remove('flex');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.className = 'btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5';
+      });
+
+      const heroView = document.getElementById('hero-view');
+      const detailView = document.getElementById('detail-view');
+      const navbar = document.getElementById('navbar');
+
+      if (window.gsap) {
+        gsap.timeline({
+          onComplete: () => {
+            detailView.classList.add('hidden');
+            navbar.classList.add('hidden');
+            heroView.style.opacity = '1';
+            window.scrollTo(0, 0);
+            isTransitioning = false;
+          }
+        })
+        .to(detailView, { opacity: 0, y: 20, duration: 0.4, ease: 'power2.in' }, 0)
+        .to(navbar, { y: -80, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0)
+        .set(heroView, { className: 'fixed inset-0 z-30 bg-gurijo-cream flex items-center justify-center overflow-hidden', opacity: 0 }, 0.25)
+        .to(heroView, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.25);
+      } else {
+        detailView.classList.add('hidden');
+        navbar.classList.add('hidden');
+        heroView.classList.remove('hidden');
+        heroView.style.opacity = '1';
+        window.scrollTo(0, 0);
+        isTransitioning = false;
+      }
+    }
+
+    function scrollToSection(sectionId, triggerEl = null) {
+      if (triggerEl && triggerEl.classList) {
+        triggerEl.classList.add('nav-link-pressed');
+        setTimeout(() => triggerEl.classList.remove('nav-link-pressed'), 180);
+      }
+
+      if (currentView === 'hero') {
+        openProductShowcase(sectionId);
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+
+      if (triggerEl && triggerEl.classList.contains('nav-link')) {
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const isClicked = link === triggerEl;
+          link.className = isClicked
+            ? 'btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-gurijo-green text-white shadow-xs'
+            : 'btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5';
+        });
+      }
+
+      if (lenisInstance) {
+        lenisInstance.scrollTo(el, { offset: -84, duration: 1.05 });
+      } else {
+        const top = el.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToTop() {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0, { duration: 1.0 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * VARIANT SWITCHER & INTERACTIVE SERVING PAIRINGS
+     * =========================================================================
+     */
+    let activeVariantKey = 'original';
+    let activePairingIndex = 0;
+
+    function selectVariant(variantKey) {
+      const variant = PRODUCT_DATA.variants[variantKey];
+      if (!variant) return;
+      activeVariantKey = variantKey;
+      activePairingIndex = 0;
+
+      document.querySelectorAll('.variant-tab').forEach(btn => {
+        const isSelected = btn.id === `tab-${variantKey}`;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'btn-interactive variant-tab px-6 py-3 rounded-full font-display font-bold text-sm bg-gurijo-green text-white shadow-md'
+          : 'btn-interactive variant-tab px-6 py-3 rounded-full font-display font-bold text-sm bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark';
+      });
+
+      const jarContainer = document.getElementById('variant-jar-container');
+      const infoContainer = document.getElementById('variant-info-container');
+      if (!jarContainer || !infoContainer) return;
+
+      jarContainer.style.opacity = '0';
+      infoContainer.style.opacity = '0';
+
+      setTimeout(() => {
+        jarContainer.innerHTML = renderProductJarHTML(variantKey);
+        renderVariantInfoHTML(variant);
+        jarContainer.style.opacity = '1';
+        infoContainer.style.opacity = '1';
+      }, 170);
+    }
+
+    function selectPairing(idx) {
+      activePairingIndex = idx;
+      const variant = PRODUCT_DATA.variants[activeVariantKey];
+      if (variant) renderVariantInfoHTML(variant);
+    }
+
+    function renderVariantInfoHTML(v) {
+      const infoContainer = document.getElementById('variant-info-container');
+      if (!infoContainer) return;
+      const currentPairing = v.pairings[activePairingIndex] || v.pairings[0];
+
+      infoContainer.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gurijo-surface border border-gurijo-green/15 text-xs font-bold text-gurijo-green">
+            <span class="w-2 h-2 rounded-full bg-gurijo-orange"></span>
+            ${v.priceLabel}
+          </span>
+          <span class="px-3.5 py-1 rounded-full bg-gurijo-greenLight text-xs font-bold text-gurijo-green">
+            ${v.lidLabel}
+          </span>
+        </div>
+
+        <div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-gurijo-green">${v.name}</h3>
+          <p class="text-sm font-bold text-gurijo-orange mt-1">${v.tagline}</p>
+        </div>
+
+        <p class="text-base text-gurijo-green/80 leading-relaxed">${v.description}</p>
+
+        <div class="flex flex-wrap gap-2">
+          ${v.flavorNotes.map(note => `
+            <span class="px-3.5 py-1.5 rounded-xl bg-gurijo-surface text-xs font-semibold text-gurijo-green border border-gurijo-green/10">
+              ${note}
+            </span>
+          `).join('')}
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gurijo-surface/95 border border-gurijo-green/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-gurijo-green/65">Saran Padu Padan Hidangan</span>
+            <span class="text-[11px] font-semibold text-gurijo-orange">Klik menu</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${v.pairings.map((p, idx) => `
+              <button
+                type="button"
+                onclick="selectPairing(${idx})"
+                class="btn-interactive px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                  idx === activePairingIndex
+                    ? 'bg-gurijo-orange text-white shadow-xs'
+                    : 'bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark'
+                }"
+              >
+                ${p.dish}
+              </button>
+            `).join('')}
+          </div>
+          <p class="text-sm text-gurijo-green/85 leading-relaxed pt-1 border-t border-gurijo-green/10">
+            ${currentPairing.note}
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * INGREDIENTS GRID, CATEGORY FILTER, SKELETON SHIMMER & ACCESSIBLE MODAL
+     * =========================================================================
+     */
+    let lastFocusedElement = null;
+    let activeIngredientFilter = 'Bumbu & Varian';
+
+    function filterIngredients(category) {
+      activeIngredientFilter = category;
+      document.querySelectorAll('.ing-filter-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-ing-filter') === category;
+        btn.className = isSelected
+          ? 'btn-interactive ing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gurijo-green text-white'
+          : 'btn-interactive ing-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gurijo-cream text-gurijo-green hover:bg-gurijo-creamDark';
+      });
+      renderIngredientsGrid(false);
+    }
+
+    function renderIngredientVisual(item) {
+      if (item.imageUrl) {
+        return `
+          <div class="img-loader-wrap relative w-full h-full">
+            <div class="skeleton-layer skeleton-shimmer absolute inset-0"></div>
+            <img
+              src="${item.imageUrl}"
+              data-alt-src="${item.altImageUrl || ''}"
+              alt="${item.name}"
+              onload="handleImageLoaded(this)"
+              onerror="handleImageError(this)"
+              class="opacity-0 transition-opacity duration-500 w-full h-full object-cover"
+            />
+            <div style="display:none;" class="fallback-layer w-full h-full flex-col items-center justify-center bg-gurijo-greenLight text-5xl">
+              <span>${item.fallbackIcon}</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gurijo-greenLight/80 text-5xl">
+          <span>${item.fallbackIcon}</span>
+          <span class="mt-2 text-[11px] font-semibold text-gurijo-green/60">${item.category}</span>
+        </div>
+      `;
+    }
+
+    function renderIngredientsGrid(showSkeleton = false) {
+      const grid = document.getElementById('ingredients-grid');
+      if (!grid) return;
+
+      if (showSkeleton) {
+        grid.innerHTML = Array.from({ length: 3 }).map(() => `
+          <div class="bg-gurijo-cream rounded-3xl p-6 border border-gurijo-green/10 space-y-4">
+            <div class="w-full h-36 rounded-2xl skeleton-shimmer"></div>
+            <div class="w-24 h-5 rounded-full skeleton-shimmer"></div>
+            <div class="w-3/4 h-6 rounded-lg skeleton-shimmer"></div>
+            <div class="w-full h-14 rounded-lg skeleton-shimmer"></div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const filtered = activeIngredientFilter === 'Semua'
+        ? PRODUCT_DATA.ingredients
+        : PRODUCT_DATA.ingredients.filter(item => item.category === activeIngredientFilter);
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <article
+          data-card-role="ingredient"
+          onclick="openIngredientModal(${item.id})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIngredientModal(${item.id});}"
+          role="button"
+          tabindex="0"
+          class="motion-card ${idx === 1 ? 'lg:-translate-y-2' : ''} bg-gurijo-cream rounded-3xl p-6 border border-gurijo-green/10 shadow-card flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-gurijo-orange"
+        >
+          <div>
+            <div class="w-full h-36 rounded-2xl overflow-hidden mb-5 border border-gurijo-green/10">
+              ${renderIngredientVisual(item)}
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-3 py-1 rounded-full bg-gurijo-surface text-[11px] font-bold uppercase tracking-wider text-gurijo-green">
+                ${item.category}
+              </span>
+              <span class="text-xs font-bold text-gurijo-orange">Detail &rarr;</span>
+            </div>
+            <h4 class="font-display font-bold text-xl text-gurijo-green mb-2">${item.name}</h4>
+            <p class="text-sm text-gurijo-green/75 leading-relaxed line-clamp-3">${item.characteristics}</p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-gurijo-green/10 flex items-center justify-between gap-2 text-xs">
+            <span class="text-gurijo-green/75 truncate"><strong class="text-gurijo-green">Peran:</strong> ${item.role}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function simulateDataRefresh() {
+      renderIngredientsGrid(true);
+      setTimeout(() => {
+        renderIngredientsGrid(false);
+      }, 650);
+    }
+
+    function openIngredientModal(id) {
+      const item = PRODUCT_DATA.ingredients.find(i => i.id === id);
+      if (!item) return;
+
+      lastFocusedElement = document.activeElement;
+      const modal = document.getElementById('ingredient-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-gurijo-orange/15 text-gurijo-orange text-xs font-bold uppercase tracking-wider">
+              ${item.category}
+            </span>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-gurijo-green mt-2.5">${item.name}</h3>
+          </div>
+          <button
+            id="modal-close-btn"
+            type="button"
+            onclick="closeIngredientModal()"
+            class="btn-interactive w-10 h-10 shrink-0 rounded-full bg-gurijo-cream text-gurijo-green hover:bg-gurijo-green hover:text-white flex items-center justify-center font-bold"
+            aria-label="Tutup modal detail bahan baku"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="w-full h-44 rounded-2xl overflow-hidden border border-gurijo-green/10">
+          ${renderIngredientVisual(item)}
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gurijo-cream/75 border border-gurijo-green/10 space-y-1">
+          <h4 class="font-display font-bold text-sm text-gurijo-green">Karakteristik Bahan</h4>
+          <p class="text-sm text-gurijo-green/80 leading-relaxed">${item.characteristics}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gurijo-cream/75 border border-gurijo-green/10 space-y-1">
+          <h4 class="font-display font-bold text-sm text-gurijo-green">Peran dalam Produk GURIJO</h4>
+          <p class="text-sm text-gurijo-green/80 leading-relaxed">${item.role}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl border border-gurijo-green/15 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-bold text-sm text-gurijo-green">Potensi Kandungan &amp; Keterangan</h4>
+          </div>
+          <div class="divide-y divide-gurijo-green/10">
+            ${item.nutrition.map(n => `
+              <div class="py-2 flex items-center justify-between gap-3 text-sm">
+                <span class="text-gurijo-green/80">${n.label}</span>
+                <span class="font-semibold bg-gurijo-cream text-gurijo-green px-2.5 py-0.5 rounded-md text-xs text-right">${n.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (lenisInstance) lenisInstance.stop();
+      document.getElementById('modal-close-btn').focus();
+    }
+
+    function closeIngredientModal() {
+      const modal = document.getElementById('ingredient-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lenisInstance && currentView === 'detail') lenisInstance.start();
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    document.getElementById('ingredient-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeIngredientModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('ingredient-modal');
+      const isOpen = !modal.classList.contains('hidden');
+      if (!isOpen) return;
+
+      if (e.key === 'Escape') {
+        closeIngredientModal();
+      } else if (e.key === 'Tab') {
+        const focusables = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /**
+     * =========================================================================
+     * LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER + MOTION + SCROLL-SPY
+     * =========================================================================
+     */
+    function initSmoothScrollAndAnimations() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (window.Lenis && !prefersReducedMotion) {
+        lenisInstance = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        lenisInstance.stop();
+
+        if (window.gsap && window.ScrollTrigger) {
+          lenisInstance.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.gsap-split-heading').forEach((heading) => {
+          const words = heading.textContent.trim().split(/\s+/);
+          heading.innerHTML = words
+            .map(w => `<span class="gsap-word-wrap"><span class="gsap-word">${w}</span></span>`)
+            .join(' ');
+
+          gsap.from(heading.querySelectorAll('.gsap-word'), {
+            yPercent: 105,
+            opacity: 0,
+            duration: 0.72,
+            stagger: 0.04,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+
+        document.querySelectorAll('.gsap-section').forEach((sec) => {
+          gsap.from(sec, {
+            opacity: 0.72,
+            y: 18,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+
+        gsap.from('#praktis-word-row .praktis-letter-btn', {
+          y: 26,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#praktis-section',
+            start: 'top 84%',
+            once: true
+          }
+        });
+
+        const heroMain = document.getElementById('hero-view');
+        const parallaxEls = document.querySelectorAll('[data-parallax-hero]');
+        if (heroMain && parallaxEls.length) {
+          heroMain.addEventListener('mousemove', (e) => {
+            const rect = heroMain.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            parallaxEls.forEach((el) => {
+              const depth = parseFloat(el.getAttribute('data-parallax-hero')) || 0.04;
+              gsap.to(el, {
+                x: nx * 180 * depth,
+                y: ny * 180 * depth,
+                duration: 0.6,
+                ease: 'power2.out',
+                overwrite: 'auto'
+              });
+            });
+          }, { passive: true });
+        }
+      }
+
+      if (window.Motion && typeof window.Motion.inView === 'function' && typeof window.Motion.animate === 'function' && !prefersReducedMotion) {
+        const { inView, animate, hover, press } = window.Motion;
+
+        const roleConfigs = {
+          composition: { y: 20, hoverY: -6, hoverScale: 1.015, pressScale: 0.982 },
+          nutrition:   { y: 16, hoverY: -4, hoverScale: 1.01,  pressScale: 0.986 },
+          strength:    { y: 22, hoverY: -6, hoverScale: 1.014, pressScale: 0.984 },
+          bmc:         { y: 18, hoverY: -5, hoverScale: 1.012, pressScale: 0.985 },
+          ingredient:  { y: 18, hoverY: -5, hoverScale: 1.014, pressScale: 0.982 },
+          competitor:  { y: 16, hoverY: -4, hoverScale: 1.008, pressScale: 0.988 },
+          variant:     { y: 14, hoverY: -2, hoverScale: 1.004, pressScale: 0.995 },
+          meter:       { y: 14, hoverY: -2, hoverScale: 1.005, pressScale: 0.995 },
+          snapshot:    { y: 18, hoverY: -4, hoverScale: 1.01,  pressScale: 0.986 }
+        };
+
+        document.querySelectorAll('.motion-card').forEach((card, idx) => {
+          const role = card.getAttribute('data-card-role') || 'nutrition';
+          const cfg = roleConfigs[role] || roleConfigs.nutrition;
+          const staggerDelay = Math.min((idx % 3) * 0.06, 0.18);
+
+          inView(card, () => {
+            animate(
+              card,
+              { opacity: [0.35, 1], y: [cfg.y, 0] },
+              { duration: 0.55, delay: staggerDelay, easing: [0.22, 1, 0.36, 1] }
+            );
+          }, { amount: 0.14 });
+
+          if (typeof hover === 'function') {
+            hover(card, () => {
+              animate(card, { y: cfg.hoverY, scale: cfg.hoverScale }, { duration: 0.24, easing: [0.22, 1, 0.36, 1] });
+              return () => animate(card, { y: 0, scale: 1 }, { duration: 0.24, easing: [0.22, 1, 0.36, 1] });
+            });
+          }
+
+          if (typeof press === 'function') {
+            press(card, () => {
+              animate(card, { scale: cfg.pressScale }, { duration: 0.12 });
+              return () => animate(card, { scale: cfg.hoverScale }, { duration: 0.18 });
+            });
+          }
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * NAVBAR SCROLL-SPY & BACK-TO-TOP VISIBILITY
+     * =========================================================================
+     */
+    const SPY_SECTIONS = [
+      'praktis-section',
+      'composition-section',
+      'nutrition-section',
+      'why-gurijo-section',
+      'bmc-section',
+      'variants-section',
+      'competitor-section'
+    ];
+
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+
+      if (window.scrollY > 16) {
+        navbar.classList.add('shadow-sm', 'bg-gurijo-cream/95');
+      } else {
+        navbar.classList.remove('shadow-sm', 'bg-gurijo-cream/95');
+      }
+
+      if (currentView === 'detail' && window.scrollY > 420) {
+        backToTopBtn.classList.remove('hidden');
+        backToTopBtn.classList.add('flex');
+      } else {
+        backToTopBtn.classList.add('hidden');
+        backToTopBtn.classList.remove('flex');
+      }
+
+      if (currentView === 'detail') {
+        let currentActive = '';
+        const triggerLine = 180;
+        SPY_SECTIONS.forEach(id => {
+          const sec = document.getElementById(id);
+          if (sec && sec.getBoundingClientRect().top <= triggerLine) {
+            currentActive = id;
+          }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const isMatch = link.getAttribute('data-nav-target') === currentActive;
+          link.className = isMatch
+            ? 'btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-gurijo-green text-white shadow-xs'
+            : 'btn-interactive nav-link shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-gurijo-green/80 hover:text-gurijo-green hover:bg-gurijo-green/5';
+        });
+      }
+    }, { passive: true });
+
+    /**
+     * =========================================================================
+     * INITIALIZE APPLICATION ON WINDOW LOAD & DOM READY
+     * =========================================================================
+     */
+    let isGurijoAppInitialized = false;
+
+    function initGurijoShowcase() {
+      if (isGurijoAppInitialized) return;
+      isGurijoAppInitialized = true;
+
+      document.getElementById('hero-jar-box').innerHTML = renderProductJarHTML('original');
+      document.getElementById('navbar-jar-dock').innerHTML = renderProductJarHTML('original');
+      renderPraktisInitialLetters();
+      renderCompositionSection();
+      renderNutritionSection();
+      renderWhyGurijoSection();
+      renderBmcSection();
+      selectVariant('original');
+      renderIngredientsGrid(false);
+      renderCompetitorSection();
+      initSmoothScrollAndAnimations();
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      initGurijoShowcase();
+    } else {
+      document.addEventListener('DOMContentLoaded', initGurijoShowcase);
+    }
+    window.addEventListener('load', initGurijoShowcase);
+  </script>
+</body>
+</html>
